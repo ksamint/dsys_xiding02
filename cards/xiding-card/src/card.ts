@@ -2,14 +2,124 @@
 // Every layout is a list of named elements, so the editor can select, move and scale each one.
 // All measures are millimetres on a 90 × 54 mm card.
 
+// @tokens:begin
+// Generated from design-system/tokens.json by tools/tokens-sync.ts: do not edit; run npm run tokens:apply.
+type TokenName =
+  | "paper"
+  | "paper@dark"
+  | "surface"
+  | "surface@dark"
+  | "ink"
+  | "ink@dark"
+  | "muted"
+  | "muted@dark"
+  | "line"
+  | "line@dark"
+  | "teal"
+  | "teal@dark"
+  | "teal-text"
+  | "teal-text@dark"
+  | "focus"
+  | "focus@dark"
+  | "brand-teal"
+  | "brand-black"
+  | "brand-white"
+  | "ink-arts"
+  | "ink-academy"
+  | "ink-lifestyle"
+  | "on-ink-arts"
+  | "on-ink-academy"
+  | "on-ink-lifestyle"
+  | "guide-trim"
+  | "guide-safe"
+  | "vi-teal"
+  | "vi-red"
+  | "vi-sand"
+  | "vi-mauve"
+  | "vi-ivory"
+  | "vi-charcoal"
+  | "vi-teal-deep"
+  | "print-crop"
+  | "print-muted"
+  | "print-muted-night"
+  | "screen-high"
+  | "screen-medium"
+  | "photo-empty"
+  | "photo-night"
+  | "tool-guide"
+  | "tool-group-blue"
+  | "tool-group-orange"
+  | "tool-group-violet"
+  | "tool-ref"
+  | "tool-label"
+  | "tool-ratio"
+  | "tool-dg-line"
+  | "tool-dg-clear"
+  | "tool-dg-dim"
+  | "tool-dg-text";
+const TOKENS: Readonly<Record<TokenName, string>> = {
+  "paper": "#EEF2F1",
+  "paper@dark": "#000000",
+  "surface": "#FFFFFF",
+  "surface@dark": "#141B1A",
+  "ink": "#000000",
+  "ink@dark": "#FFFFFF",
+  "muted": "#4E5A58",
+  "muted@dark": "#A9B6B3",
+  "line": "#CDD6D4",
+  "line@dark": "#2C3836",
+  "teal": "#628F8A",
+  "teal@dark": "#7FA9A3",
+  "teal-text": "#3D6560",
+  "teal-text@dark": "#9CC2BC",
+  "focus": "#2F5B56",
+  "focus@dark": "#9CC2BC",
+  "brand-teal": "#628F8A",
+  "brand-black": "#000000",
+  "brand-white": "#FFFFFF",
+  "ink-arts": "#628F8A",
+  "ink-academy": "#000000",
+  "ink-lifestyle": "#FFFFFF",
+  "on-ink-arts": "#FFFFFF",
+  "on-ink-academy": "#FFFFFF",
+  "on-ink-lifestyle": "#000000",
+  "guide-trim": "#E0457B",
+  "guide-safe": "#2F8FD8",
+  "vi-teal": "#559895",
+  "vi-red": "#A14A49",
+  "vi-sand": "#C3A585",
+  "vi-mauve": "#8A7E84",
+  "vi-ivory": "#F3F1E8",
+  "vi-charcoal": "#404041",
+  "vi-teal-deep": "#223F3E",
+  "print-crop": "#9AA5A3",
+  "print-muted": "#6B6B6C",
+  "print-muted-night": "#A6A6A6",
+  "screen-high": "#DEDEDE",
+  "screen-medium": "#999999",
+  "photo-empty": "#E6E4DC",
+  "photo-night": "#1A1A1A",
+  "tool-guide": "#C7409B",
+  "tool-group-blue": "#2F6FDE",
+  "tool-group-orange": "#D2691E",
+  "tool-group-violet": "#7A4FD0",
+  "tool-ref": "#16A3B8",
+  "tool-label": "#1D2B2A",
+  "tool-ratio": "#B8925F",
+  "tool-dg-line": "#6FA9D8",
+  "tool-dg-clear": "#E8799E",
+  "tool-dg-dim": "#A8A69E",
+  "tool-dg-text": "#C9C6BC",
+};
+// @tokens:end
+
 const W = 90, H = 54, BLEED = 2, SAFE = 4, M = 6, BASE = H - M, INK_TOP = 0.84;
 const C = {
-  charcoal: "#404041", ivory: "#F3F1E8", sand: "#C3A585", red: "#A14A49", teal: "#559895", mauve: "#8A7E84",
-  tealText: "#3D6560", trim: "#E0457B", safe: "#2F8FD8",
+  charcoal: TOKENS["vi-charcoal"], ivory: TOKENS["vi-ivory"], sand: TOKENS["vi-sand"], red: TOKENS["vi-red"], teal: TOKENS["vi-teal"], mauve: TOKENS["vi-mauve"],
+  tealText: TOKENS["teal-text"], trim: TOKENS["guide-trim"], safe: TOKENS["guide-safe"],
 };
 const SERIF = "'Noto Serif SC', 'Songti SC', SimSun, serif";
 const SANS = "'Instrument Sans', 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif";
-const MARK_ASPECT = 844 / 1356;
 
 type Layout = "grid" | "seal2" | "axis";
 type FieldKey = "gold" | "red" | "teal" | "mauve" | "goldInk" | "charcoal";
@@ -81,13 +191,13 @@ const BRANDS = CARD_BRANDS.map((b) => b.zh);
 interface Field { bg: string; ink: string; accent: string; zh: string; en: string }
 /** ink: the logo's colour on the field; accent: 西顶文化 and the icon dots on charcoal (the field colour where it reads at 3:1 or more). */
 const FIELDS: Record<FieldKey, Field> = {
-  gold: { bg: "#C3A585", ink: "#F3F1E8", accent: "#C3A585", zh: "金", en: "Gold" },
-  red: { bg: "#A14A49", ink: "#F3F1E8", accent: "#F3F1E8", zh: "红", en: "Red" },
-  teal: { bg: "#559895", ink: "#F3F1E8", accent: "#559895", zh: "青", en: "Teal" },
-  mauve: { bg: "#8A7E84", ink: "#F3F1E8", accent: "#F3F1E8", zh: "灰紫", en: "Mauve" },
-  goldInk: { bg: "#C3A585", ink: "#404041", accent: "#C3A585", zh: "金·墨", en: "Gold, charcoal logo" },
+  gold: { bg: TOKENS["vi-sand"], ink: TOKENS["vi-ivory"], accent: TOKENS["vi-sand"], zh: "金", en: "Gold" },
+  red: { bg: TOKENS["vi-red"], ink: TOKENS["vi-ivory"], accent: TOKENS["vi-ivory"], zh: "红", en: "Red" },
+  teal: { bg: TOKENS["vi-teal"], ink: TOKENS["vi-ivory"], accent: TOKENS["vi-teal"], zh: "青", en: "Teal" },
+  mauve: { bg: TOKENS["vi-mauve"], ink: TOKENS["vi-ivory"], accent: TOKENS["vi-ivory"], zh: "灰紫", en: "Mauve" },
+  goldInk: { bg: TOKENS["vi-sand"], ink: TOKENS["vi-charcoal"], accent: TOKENS["vi-sand"], zh: "金·墨", en: "Gold, charcoal logo" },
   // the brand's black is the VI's coal, vi-charcoal, with the logo in ivory
-  charcoal: { bg: "#404041", ink: "#F3F1E8", accent: "#F3F1E8", zh: "墨", en: "Charcoal" },
+  charcoal: { bg: TOKENS["vi-charcoal"], ink: TOKENS["vi-ivory"], accent: TOKENS["vi-ivory"], zh: "墨", en: "Charcoal" },
 };
 /**
  * The card's ground, chosen for the front and the back on their own. ink: the logo, name and contacts on it;
@@ -97,9 +207,9 @@ const FIELDS: Record<FieldKey, Field> = {
  */
 interface Ground { bg: string; ink: string; sub: string; token: string; zh: string; en: string }
 const GROUNDS: Record<GroundKey, Ground> = {
-  charcoal: { bg: "#404041", ink: "#F3F1E8", sub: "#C3A585", token: "vi-charcoal", zh: "墨", en: "Charcoal" },
-  tealDeep: { bg: "#223F3E", ink: "#F3F1E8", sub: "#C3A585", token: "vi-teal-deep", zh: "深青", en: "Deep teal" },
-  white: { bg: "#FFFFFF", ink: "#404041", sub: "#404041", token: "brand-white", zh: "白", en: "White" },
+  charcoal: { bg: TOKENS["vi-charcoal"], ink: TOKENS["vi-ivory"], sub: TOKENS["vi-sand"], token: "vi-charcoal", zh: "墨", en: "Charcoal" },
+  tealDeep: { bg: TOKENS["vi-teal-deep"], ink: TOKENS["vi-ivory"], sub: TOKENS["vi-sand"], token: "vi-teal-deep", zh: "深青", en: "Deep teal" },
+  white: { bg: TOKENS["brand-white"], ink: TOKENS["vi-charcoal"], sub: TOKENS["vi-charcoal"], token: "brand-white", zh: "白", en: "White" },
 };
 const GF = (): Ground => GROUNDS[state.ground];
 const GB = (): Ground => GROUNDS[state.groundBack];
@@ -173,7 +283,7 @@ interface TextOpts { family?: string; weight?: number; spacing?: number; anchor?
 function text(t: string, x: number, y: number, size: number, o: TextOpts = {}): string {
   return `<text xml:space="preserve" x="${f2(x)}" y="${f2(y)}" font-family="${esc(o.family ?? SANS)}" font-size="${f2(size)}" font-weight="${Math.round(Number(o.weight ?? 400)) || 400}"` +
     (o.spacing ? ` letter-spacing="${o.spacing}em"` : "") + (o.anchor ? ` text-anchor="${o.anchor}"` : "") +
-    ` fill="${o.fill ?? "#000"}">${esc(t)}</text>`;
+    ` fill="${o.fill ?? TOKENS["brand-black"]}">${esc(t)}</text>`;
 }
 
 /** 西頂廣仁宮 in the VI's brush lettering, `width` mm wide, its top at y. */
@@ -183,33 +293,70 @@ function zh(x: number, y: number, width: number, fill: string): string {
 }
 const zhHeight = (width: number): number => VI.zhH * (width / VI.zhW);
 
-/** The VI's dot mark, from its own outlines: x, y the top-left of its ink, h its height. */
-function viMark(x: number, y: number, h: number, fill: string): string {
-  const d = VI.dots, k = h / d[3];
-  return `<use href="#vi-dots" fill="${fill}" transform="translate(${f2(x - d[0] * k)} ${f2(y - d[1] * k)}) scale(${f2(k)})"/>`;
-}
+// The mark, from the one source: design-system/logo.json, applied by `npm run logo:apply`, which writes the block
+// below; tests/logo.test.ts fails if it differs. Circles are [cx, cy, r] in source units; LOGO_BOX is the ink box.
+// @logo:begin
+// written by `npm run logo:apply` from design-system/logo.json; edit the mark in 西顶点阵, not here
+const LOGO_CIRCLES: readonly (readonly [number, number, number])[] = [
+  [341.38, 62.48, 26.48],
+  [507.33, 62.48, 26.48],
+  [692.67, 62.48, 26.48],
+  [858.62, 62.48, 26.48],
+  [341.38, 315.72, 26.48],
+  [507.33, 315.72, 26.48],
+  [692.67, 315.72, 26.48],
+  [858.62, 315.72, 26.48],
+  [207.45, 458.04, 26.48],
+  [486.84, 458.04, 26.48],
+  [527.82, 458.04, 26.48],
+  [672.18, 458.04, 26.48],
+  [713.16, 458.04, 26.48],
+  [992.55, 458.04, 26.48],
+  [207.45, 625.08, 26.48],
+  [486.84, 625.08, 26.48],
+  [527.82, 625.08, 26.48],
+  [672.18, 625.08, 26.48],
+  [713.16, 625.08, 26.48],
+  [992.55, 625.08, 26.48],
+  [207.45, 802.92, 26.48],
+  [486.84, 802.92, 26.48],
+  [527.82, 802.92, 26.48],
+  [672.18, 802.92, 26.48],
+  [713.16, 802.92, 26.48],
+  [992.55, 802.92, 26.48],
+  [207.45, 969.96, 26.48],
+  [486.84, 969.96, 26.48],
+  [527.82, 969.96, 26.48],
+  [672.18, 969.96, 26.48],
+  [713.16, 969.96, 26.48],
+  [992.55, 969.96, 26.48],
+  [341.38, 1112.28, 26.48],
+  [507.33, 1112.28, 26.48],
+  [692.67, 1112.28, 26.48],
+  [858.62, 1112.28, 26.48],
+  [341.38, 1365.52, 26.48],
+  [507.33, 1365.52, 26.48],
+  [692.67, 1365.52, 26.48],
+  [858.62, 1365.52, 26.48],
+];
+const LOGO_BOX = { x: 180.97, y: 36, w: 838.06, h: 1356 } as const;
+// @logo:end
+const LOGO_ROWS = [...new Set(LOGO_CIRCLES.map((c) => c[1]))].sort((a, b) => a - b);
 
-// The full mark from the system's trued geometry, solid or as rings (the system's Circle style).
-const ROWS = [62, 318, 428, 594, 772, 940, 1116, 1366];
-const OUTER: [number, number][] = [[339, 0], [504, 0], [696, 0], [861, 0]];
-const MIDDLE: [number, number][] = [[204, 0], [494, 20], [706, 20], [996, 0]];
+/** The mark, solid or as rings (the system's Circle style): x, y the top-left of its ink, h its height. */
 function fullMark(x: number, y: number, h: number, fg: string, rings: boolean): string {
-  const s = h / 1356, r = 26 * s, sw = Math.max(0.18, 6 * s);
-  let out = "";
-  ROWS.forEach((row, ri) => {
-    for (const [cx0, half] of ri < 2 || ri > 5 ? OUTER : MIDDLE) {
-      for (const cx of half ? [cx0 - half, cx0 + half] : [cx0]) {
-        const X = f2(x + (cx - 178) * s), Y = f2(y + (row - 36) * s);
-        out += rings
-          ? `<circle cx="${X}" cy="${Y}" r="${f2(r - sw / 2)}" fill="none" stroke="${fg}" stroke-width="${f2(sw)}"/>`
-          : `<circle cx="${X}" cy="${Y}" r="${f2(r)}" fill="${fg}"/>`;
-      }
-    }
-  });
-  return out;
+  const s = h / LOGO_BOX.h, sw = Math.max(0.18, 6 * s);
+  return LOGO_CIRCLES.map(([cx, cy, cr]) => {
+    const X = f2(x + (cx - LOGO_BOX.x) * s), Y = f2(y + (cy - LOGO_BOX.y) * s), r = cr * s;
+    return rings
+      ? `<circle cx="${X}" cy="${Y}" r="${f2(r - sw / 2)}" fill="none" stroke="${fg}" stroke-width="${f2(sw)}"/>`
+      : `<circle cx="${X}" cy="${Y}" r="${f2(r)}" fill="${fg}"/>`;
+  }).join("");
 }
+/** The same mark where the temple's cards place it (the VI's symbol, drawn from the one source). */
+const viMark = (x: number, y: number, h: number, fill: string): string => fullMark(x, y, h, fill, false);
 /** Centre of row `ri` of a full mark drawn from y at height h. */
-const rowY = (y: number, h: number, ri: number): number => y + ((ROWS[ri] ?? 0) - 36) * (h / 1356);
+const rowY = (y: number, h: number, ri: number): number => y + ((LOGO_ROWS[ri] ?? 0) - LOGO_BOX.y) * (h / LOGO_BOX.h);
 
 /** Names joined by one small dot, centred on cx. */
 function nameRow(parts: string[], cx: number, y: number, size: number, fill: string): string {
@@ -296,7 +443,7 @@ const role = (p: Person): string => [p.titleEn.trim(), p.titleZh.trim()].filter(
 
 // ---- the back: the whole mark and the card's brands ----
 function back(inks: 2 | 3): string {
-  const h = S.backMark, w = h * MARK_ASPECT, top = 23.5 + S.backY - h / 2;
+  const h = S.backMark, w = h * (LOGO_BOX.w / LOGO_BOX.h), top = 23.5 + S.backY - h / 2;
   const G = GB();
   return el("ground", "底色 Ground", groundRect(G.bg), true) +
     el("backMark", "标志 Logo", viMark(W / 2 - w / 2, top, h, G.ink)) +
@@ -309,7 +456,7 @@ function layoutH(): { mh: number; zw: number; zhH: number; top: number; cx: numb
   return { mh: S.markH, zw, zhH, top: (H - total) / 2 + S.logoY, cx: S.fieldW / 2, textX: S.fieldW + 6 };
 }
 function frontSeal(p: Person, inks: 2 | 3, rings: boolean, fieldKey: FieldKey): string {
-  const F = FIELDS[fieldKey], L = layoutH(), fg = GF().ink, acc = fieldAccent(F), mw = L.mh * MARK_ASPECT, nb = M + INK_TOP * S.name;
+  const F = FIELDS[fieldKey], L = layoutH(), fg = GF().ink, acc = fieldAccent(F), mw = L.mh * (LOGO_BOX.w / LOGO_BOX.h), nb = M + INK_TOP * S.name;
   const eb = nb + Math.max(4.6, S.name * 0.9) + (S.co - S.small) * INK_TOP;
   const co = p.company.trim();
   return el("ground", "底色 Ground", groundRect(groundBg()), true) +
@@ -326,7 +473,7 @@ function frontSeal(p: Person, inks: 2 | 3, rings: boolean, fieldKey: FieldKey): 
 // ---- G 点阵为格 Grid: the full mark the height of the type area; each line of type sits on one of its rows ----
 function frontGrid(p: Person, inks: 2 | 3, rings: boolean): string {
   const fg = GF().ink, org = inks === 3 ? GF().sub : GF().ink, h = (BASE - M) * Math.min(1, S.markH / DEFAULTS.markH);
-  const y0 = M + S.logoY, R = (i: number): number => rowY(y0, h, i), x = M + h * MARK_ASPECT + 6;
+  const y0 = M + S.logoY, R = (i: number): number => rowY(y0, h, i), x = M + h * (LOGO_BOX.w / LOGO_BOX.h) + 6;
   const zhH = (R(1) - R(0)) * (S.zhW / DEFAULTS.zhW), co = p.company.trim();
   const nm = ((R(4) - R(3)) / INK_TOP) * (S.name / DEFAULTS.name), mid = (y: number, size: number): number => y + size * 0.36;
   let s = el("ground", "底色 Ground", groundRect(groundBg()), true) +
@@ -347,7 +494,7 @@ function frontGrid(p: Person, inks: 2 | 3, rings: boolean): string {
 // ---- I 中轴 Axis: everything on the card's vertical centre line, the organisation first, then the person ----
 function frontAxis(p: Person, inks: 2 | 3, rings: boolean): string {
   const fg = GF().ink, org = inks === 3 ? GF().sub : GF().ink, cx = W / 2;
-  const mh = 11 * (S.markH / DEFAULTS.markH), mw = mh * MARK_ASPECT, top = M + S.logoY;
+  const mh = 11 * (S.markH / DEFAULTS.markH), mw = mh * (LOGO_BOX.w / LOGO_BOX.h), top = M + S.logoY;
   const zw = 24 * (S.zhW / DEFAULTS.zhW), zy = top + mh + 2.4 * (S.logoGap / DEFAULTS.logoGap), zH = zhHeight(zw);
   const coSize = S.co * (2.2 / DEFAULTS.co), cb = zy + zH + 1.8 + INK_TOP * coSize, co = p.company.trim();
   const ns = S.name * 0.9, nb = cb + 3.6 + INK_TOP * ns, small = S.small * 0.95, tiny = S.small * 0.91;
@@ -391,7 +538,7 @@ function alignmentLines(key: string): string {
   for (const x of xs) if (x > 0 && x < W) o += line(x, -BLEED, x, H + BLEED, x === W / 2 || x === S.fieldW / 2 ? C.trim : C.safe, x === W / 2 || x === S.fieldW / 2 ? "1 .6" : "");
   for (const y of ys) if (y > 0 && y < H) o += line(-BLEED, y, W + BLEED, y, y === H / 2 ? C.trim : C.safe, y === H / 2 ? "1 .6" : "");
   if (key === "seal2:front") {
-    const n = contactColumn(state.data[state.person] ?? PEOPLE[0]!, S.fieldW + 6, "#000", "#000").lines;
+    const n = contactColumn(state.data[state.person] ?? PEOPLE[0]!, S.fieldW + 6, TOKENS["brand-black"], TOKENS["brand-black"]).lines;
     for (let i = 1; i < n; i++) o += line(S.fieldW + 6, BASE - i * S.lead, W - M, BASE - i * S.lead, C.safe, ".4 .4");
   }
   return o;
@@ -412,7 +559,7 @@ function sheet(inner: string, label: string, key: string, big: boolean): string 
   const vb = wide ? [-pad, -pad, W + 2 * pad, H + 2 * pad] : [0, 0, W, H];
   let g = "";
   if (big && state.guides) {
-    g += `<rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="none" stroke="#9AA5A3" stroke-width=".12"/>` +
+    g += `<rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="none" stroke="${TOKENS["print-crop"]}" stroke-width=".12"/>` +
       `<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="${C.trim}" stroke-width=".2"/>` +
       `<rect x="${SAFE}" y="${SAFE}" width="${W - 2 * SAFE}" height="${H - 2 * SAFE}" fill="none" stroke="${C.safe}" stroke-width=".18" stroke-dasharray=".8 .6"/>`;
   }

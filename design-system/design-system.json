@@ -11,11 +11,10 @@
  "sections": {},
  "groups": [
   "Logos",
-  "Wordmarks",
   "Pillars",
   "Intro",
-  "Cards",
   "VI",
+  "Temple",
   "Reference"
  ],
  "assetGroups": {
@@ -54,8 +53,8 @@
       "标识",
       "点"
      ],
-     "blob": "19e28459304509e22acec332de85db0a",
-     "size": 2647,
+     "blob": "33ebe38a83a3416062654429c8e2bc06",
+     "size": 2920,
      "type": "image/svg+xml"
     },
     "xiding-mark-ink-dot.svg": {
@@ -73,8 +72,8 @@
       "标识",
       "点"
      ],
-     "blob": "11be58a9186040fbd22d3659eec4602a",
-     "size": 2647,
+     "blob": "b142968cd4361e98780674125c573165",
+     "size": 2920,
      "type": "image/svg+xml"
     },
     "xiding-mark-night-dot.svg": {
@@ -92,8 +91,8 @@
       "标识",
       "点"
      ],
-     "blob": "2aaeaf9e9e37c511996ac2d0dcc92a64",
-     "size": 2647,
+     "blob": "3e930b6c088155a7a4d0189dcefdddee",
+     "size": 2920,
      "type": "image/svg+xml"
     },
     "xiding-mark-tealInk-ring.svg": {
@@ -111,8 +110,8 @@
       "标识",
       "环"
      ],
-     "blob": "bbf26793be4806d413fcd2676f8b1b81",
-     "size": 3887,
+     "blob": "361c2d9b656511633c5441f23669ced3",
+     "size": 4160,
      "type": "image/svg+xml"
     },
     "xiding-mark-ink-ring.svg": {
@@ -130,8 +129,8 @@
       "标识",
       "环"
      ],
-     "blob": "33dd49bebd2bc8d68fcd68751321123d",
-     "size": 3887,
+     "blob": "3773af78d106c869b7c402d5dd2245ce",
+     "size": 4160,
      "type": "image/svg+xml"
     },
     "xiding-mark-night-ring.svg": {
@@ -149,8 +148,8 @@
       "标识",
       "环"
      ],
-     "blob": "2963616befde977a0914741f79b9ddd4",
-     "size": 3887,
+     "blob": "21c8217da707373bd7cc4b9c3e26e1a4",
+     "size": 4160,
      "type": "image/svg+xml"
     },
     "xiding-mark-ink-point.svg": {
@@ -167,8 +166,8 @@
       "墨",
       "标识"
      ],
-     "blob": "2ba17bff0a80a5e84cadb1bb31b7e5a2",
-     "size": 2607,
+     "blob": "5f42c8fe8a9ac7a7a348df7c89eddca2",
+     "size": 2760,
      "type": "image/svg+xml"
     },
     "xiding-mark-night-point.svg": {
@@ -185,8 +184,8 @@
       "夜",
       "标识"
      ],
-     "blob": "3a5b54a3a220d125f2b64b025c14b828",
-     "size": 2607,
+     "blob": "5a1033a80d74d569a3ba3a1061a44726",
+     "size": 2760,
      "type": "image/svg+xml"
     },
     "xiding-mark-ink-dot-transparent.svg": {
@@ -206,8 +205,8 @@
       "点",
       "透明"
      ],
-     "blob": "4d783b5fba7aecc9ae326bd421d79ce8",
-     "size": 2576,
+     "blob": "47ec5af4f10c56c7ee0f3c02958fc262",
+     "size": 2843,
      "type": "image/svg+xml"
     },
     "xiding-mark-night-dot-transparent.svg": {
@@ -227,8 +226,8 @@
       "点",
       "透明"
      ],
-     "blob": "b387ec85c452faf7172a798bf9b109ea",
-     "size": 2576,
+     "blob": "45d4e49e4ac2c307521af6054c33a02e",
+     "size": 2843,
      "type": "image/svg+xml"
     },
     "xiding-mark-tealInk-dot-transparent.svg": {
@@ -248,8 +247,8 @@
       "点",
       "透明"
      ],
-     "blob": "53456313a1a2a7f5eb0844ea07bb5a73",
-     "size": 2576,
+     "blob": "a6ac2bf26f090035213db5d1c2bc4939",
+     "size": 2843,
      "type": "image/svg+xml"
     },
     "xiding-avatar-teal.svg": {
@@ -265,8 +264,8 @@
       "青绿",
       "头像"
      ],
-     "blob": "3d2cf5a68c255bb6424e098a82f231f7",
-     "size": 10386,
+     "blob": "9187f8e6149468695d00a2f652d8dd76",
+     "size": 2898,
      "type": "image/svg+xml"
     },
     "xiding-avatar-teal.png": {
@@ -282,8 +281,8 @@
       "青绿",
       "头像"
      ],
-     "blob": "b8525478886c7fb0ad7b5812fd4198cf",
-     "size": 33887,
+     "blob": "be0d38f223d7a9bb6212229c2ed3ab46",
+     "size": 25136,
      "type": "image/png"
     },
     "xiding-mark-teal-dot.png": {
@@ -301,156 +300,9 @@
       "标识",
       "点"
      ],
-     "blob": "9e44724be061cab14af8d3f8a8ff5756",
-     "size": 35009,
+     "blob": "329fc4194c648a598736d4eca1c6d19e",
+     "size": 42001,
      "type": "image/png"
-    }
-   }
-  },
-  "Wordmarks": {
-   "name": "Wordmarks",
-   "tile": "l",
-   "order": [
-    "xiding-wordmark-zh-black.svg",
-    "xiding-wordmark-zh-white.svg",
-    "xiding-wordmark-zh-teal.svg",
-    "xiding-name-wenhua-black.svg",
-    "xiding-name-yishu-black.svg",
-    "xiding-name-xinzhi-black.svg",
-    "xiding-name-shiguang-black.svg"
-   ],
-   "files": {
-    "xiding-wordmark-zh-black.svg": {
-     "name": "xiding-wordmark-zh-black.svg",
-     "id": "wordmarks.wordmark-zh.black",
-     "kind": "wordmark-zh",
-     "variant": "black",
-     "tags": [
-      "wordmarks",
-      "wordmark-zh",
-      "svg",
-      "black",
-      "黑",
-      "中文字标"
-     ],
-     "blob": "985ea66136fac4f78e09c83d3a2b2a48",
-     "size": 1399,
-     "type": "image/svg+xml"
-    },
-    "xiding-wordmark-zh-white.svg": {
-     "name": "xiding-wordmark-zh-white.svg",
-     "id": "wordmarks.wordmark-zh.white",
-     "kind": "wordmark-zh",
-     "variant": "white",
-     "tags": [
-      "wordmarks",
-      "wordmark-zh",
-      "svg",
-      "white",
-      "白",
-      "中文字标"
-     ],
-     "blob": "e69239647c0eb893e492d5d83f6a4f38",
-     "size": 1482,
-     "type": "image/svg+xml"
-    },
-    "xiding-wordmark-zh-teal.svg": {
-     "name": "xiding-wordmark-zh-teal.svg",
-     "id": "wordmarks.wordmark-zh.teal",
-     "kind": "wordmark-zh",
-     "variant": "teal",
-     "tags": [
-      "wordmarks",
-      "wordmark-zh",
-      "svg",
-      "teal",
-      "青绿",
-      "中文字标"
-     ],
-     "blob": "7b899a49e17d511244bcc156cfa25325",
-     "size": 1398,
-     "type": "image/svg+xml"
-    },
-    "xiding-name-wenhua-black.svg": {
-     "name": "xiding-name-wenhua-black.svg",
-     "id": "wordmarks.name.wenhua-black",
-     "kind": "name",
-     "variant": "wenhua-black",
-     "tags": [
-      "wordmarks",
-      "name",
-      "svg",
-      "wenhua",
-      "black",
-      "西顶文化",
-      "xiding",
-      "黑",
-      "品牌名"
-     ],
-     "blob": "1a986d0f9eb4b2db541771b7f9d631f1",
-     "size": 2515,
-     "type": "image/svg+xml"
-    },
-    "xiding-name-yishu-black.svg": {
-     "name": "xiding-name-yishu-black.svg",
-     "id": "wordmarks.name.yishu-black",
-     "kind": "name",
-     "variant": "yishu-black",
-     "tags": [
-      "wordmarks",
-      "name",
-      "svg",
-      "yishu",
-      "black",
-      "西顶艺术",
-      "xiding arts",
-      "黑",
-      "品牌名"
-     ],
-     "blob": "ba517faaa35f6dd425b775e1ceb59348",
-     "size": 4578,
-     "type": "image/svg+xml"
-    },
-    "xiding-name-shiguang-black.svg": {
-     "name": "xiding-name-shiguang-black.svg",
-     "id": "wordmarks.name.shiguang-black",
-     "kind": "name",
-     "variant": "shiguang-black",
-     "tags": [
-      "wordmarks",
-      "name",
-      "svg",
-      "shiguang",
-      "black",
-      "西顶时光",
-      "xiding lifestyle",
-      "黑",
-      "品牌名"
-     ],
-     "blob": "86d474f8585a69e7754164b44b5368ca",
-     "size": 2582,
-     "type": "image/svg+xml"
-    },
-    "xiding-name-xinzhi-black.svg": {
-     "name": "xiding-name-xinzhi-black.svg",
-     "id": "wordmarks.name.xinzhi-black",
-     "kind": "name",
-     "variant": "xinzhi-black",
-     "tags": [
-      "wordmarks",
-      "name",
-      "svg",
-      "xinzhi",
-      "black",
-      "西顶新知",
-      "xiding insights",
-      "insights",
-      "黑",
-      "品牌名"
-     ],
-     "blob": "0f6a5d79adb51f26bfbc9e8d929a17ef",
-     "size": 5711,
-     "type": "image/svg+xml"
     }
    }
   },
@@ -548,31 +400,6 @@
      ],
      "blob": "65911a0dc99dc80acf1b3ab6c3696f2c",
      "size": 9832,
-     "type": "image/svg+xml"
-    }
-   }
-  },
-  "Cards": {
-   "name": "Cards",
-   "tile": "l",
-   "order": [
-    "xiding-card-front.svg"
-   ],
-   "files": {
-    "xiding-card-front.svg": {
-     "name": "xiding-card-front.svg",
-     "id": "cards.card.front",
-     "kind": "card",
-     "variant": "front",
-     "tags": [
-      "cards",
-      "card",
-      "svg",
-      "front",
-      "名片"
-     ],
-     "blob": "7cea63de406efb1a0d6250d8581d6074",
-     "size": 9745,
      "type": "image/svg+xml"
     }
    }
@@ -848,6 +675,166 @@
      ],
      "blob": "",
      "size": 111248,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Temple": {
+   "name": "Temple",
+   "tile": "l",
+   "order": [
+    "xiding-temple-lockup-teal.svg",
+    "xiding-temple-lockup-white.svg",
+    "xiding-temple-lockup-ivory.svg",
+    "xiding-temple-lockup-sand.svg",
+    "xiding-temple-symbol-teal.svg",
+    "xiding-temple-symbol-white.svg",
+    "xiding-temple-symbol-ivory.svg",
+    "xiding-temple-symbol-sand.svg"
+   ],
+   "files": {
+    "xiding-temple-lockup-teal.svg": {
+     "name": "xiding-temple-lockup-teal.svg",
+     "id": "temple.lockup.teal",
+     "kind": "lockup",
+     "variant": "teal",
+     "tags": [
+      "temple",
+      "lockup",
+      "svg",
+      "teal",
+      "西頂廣仁宮",
+      "青綠",
+      "無底框"
+     ],
+     "blob": "2e1dd729d834c65a145d4657e15c49e0",
+     "size": 188896,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-lockup-white.svg": {
+     "name": "xiding-temple-lockup-white.svg",
+     "id": "temple.lockup.white",
+     "kind": "lockup",
+     "variant": "white",
+     "tags": [
+      "temple",
+      "lockup",
+      "svg",
+      "white",
+      "西頂廣仁宮",
+      "純白",
+      "無底框"
+     ],
+     "blob": "daabe721f7d3aba1e11e91eca47ee458",
+     "size": 188896,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-lockup-ivory.svg": {
+     "name": "xiding-temple-lockup-ivory.svg",
+     "id": "temple.lockup.ivory",
+     "kind": "lockup",
+     "variant": "ivory",
+     "tags": [
+      "temple",
+      "lockup",
+      "svg",
+      "ivory",
+      "西頂廣仁宮",
+      "象牙白",
+      "無底框"
+     ],
+     "blob": "9be2036df8122c79f0b9ad003fcc1d61",
+     "size": 188899,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-lockup-sand.svg": {
+     "name": "xiding-temple-lockup-sand.svg",
+     "id": "temple.lockup.sand",
+     "kind": "lockup",
+     "variant": "sand",
+     "tags": [
+      "temple",
+      "lockup",
+      "svg",
+      "sand",
+      "西頂廣仁宮",
+      "砂金",
+      "無底框"
+     ],
+     "blob": "0ca1ca5d575c6b1560480e0155475562",
+     "size": 188896,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-symbol-teal.svg": {
+     "name": "xiding-temple-symbol-teal.svg",
+     "id": "temple.symbol.teal",
+     "kind": "symbol",
+     "variant": "teal",
+     "tags": [
+      "temple",
+      "symbol",
+      "svg",
+      "teal",
+      "西頂廣仁宮",
+      "青綠",
+      "無底框"
+     ],
+     "blob": "2a5ee3ccf2037866c432e733321232ef",
+     "size": 2026,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-symbol-white.svg": {
+     "name": "xiding-temple-symbol-white.svg",
+     "id": "temple.symbol.white",
+     "kind": "symbol",
+     "variant": "white",
+     "tags": [
+      "temple",
+      "symbol",
+      "svg",
+      "white",
+      "西頂廣仁宮",
+      "純白",
+      "無底框"
+     ],
+     "blob": "d5d0cf412034918f397c21abbe243897",
+     "size": 2026,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-symbol-ivory.svg": {
+     "name": "xiding-temple-symbol-ivory.svg",
+     "id": "temple.symbol.ivory",
+     "kind": "symbol",
+     "variant": "ivory",
+     "tags": [
+      "temple",
+      "symbol",
+      "svg",
+      "ivory",
+      "西頂廣仁宮",
+      "象牙白",
+      "無底框"
+     ],
+     "blob": "8698ddbc2b85950ed36e7b3577b920a5",
+     "size": 2029,
+     "type": "image/svg+xml"
+    },
+    "xiding-temple-symbol-sand.svg": {
+     "name": "xiding-temple-symbol-sand.svg",
+     "id": "temple.symbol.sand",
+     "kind": "symbol",
+     "variant": "sand",
+     "tags": [
+      "temple",
+      "symbol",
+      "svg",
+      "sand",
+      "西頂廣仁宮",
+      "砂金",
+      "無底框"
+     ],
+     "blob": "b82b10b6253b3199760291af90f0d13c",
+     "size": 2026,
      "type": "image/svg+xml"
     }
    }

@@ -21,7 +21,7 @@ works this way: [docs/adr/0001](docs/adr/0001-private-and-public-repositories.md
 ## What is here and what is not
 
 Here: the 西顶 XIDING design system (`design-system/`, `showcase/`), the brand files of 西頂廣仁宮 (`brand/`), the
-business-card editor with fictional people (`cards/`), the introduction pages and the pillar simulator (`src/`,
+business-card editor with fictional people (`cards/`), the introduction pages and the dot editor (`src/`,
 `scripts/`), docs, tools and tests.
 
 Not here, on purpose: real people's details, the original brand-book PDF, files that record local paths, and the
@@ -31,6 +31,11 @@ staff emails) to anything in or about this repository.
 Names: 西顶文化 (Xiding) is the one short name used to the outside: 艺术 · 教育 · 生活方式. Its three brands are
 西顶艺术 (Xiding Arts), 西顶新知 (Xiding Insights) and 西顶时光 (Xiding Lifestyle). The public introduction:
 https://claude.ai/artifact/EmhEzgmXoCQuTV1GL5VRHV
+
+## The logo
+
+Every use of the 西顶 logo follows `design-system/logo.md` (标识规范 · Logo standard, rules L1 to L8, with a checklist
+for agents in L8). Read it before placing, drawing or exporting the mark. The mark has no lockup.
 
 ## Licence
 

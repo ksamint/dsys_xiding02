@@ -23,23 +23,23 @@ function syncPortrait(): void {
   L1 = clampMm(S.ptL1, 0, PH); L2 = clampMm(S.ptL2, 0, PH - L1); BLOCK_W = clampMm(S.ptBlock, 0, PW); SPLIT = clampMm(S.ptSplit, 0, PW);
 }
 /** The card's inks, set from the theme (S.ptTheme) each time it is drawn. 标准: white ground, teal block, charcoal type.
- *  纯黑 / 墨: the whole card one dark ground (#000 or vi-charcoal), everything on it white; the QR keeps its white tile. */
-let P_TEAL = C.teal, P_INK = C.charcoal, P_TEAL_TEXT = C.tealText, P_WHITE = "#FFFFFF", P_MUTED = "#6B6B6C";
+ *  纯黑 / 墨: the whole card one dark ground (brand-black or vi-charcoal), everything on it white; the QR keeps its white tile. */
+let P_TEAL = C.teal, P_INK = C.charcoal, P_TEAL_TEXT = C.tealText, P_WHITE = TOKENS["brand-white"], P_MUTED = TOKENS["print-muted"];
 let P_BLOCK = C.teal, P_PANEL = C.charcoal, P_MARK = C.ivory, P_SAND = C.sand;
 const PT_THEMES: { zh: string; en: string }[] = [{ zh: "标准", en: "Standard" }, { zh: "纯黑", en: "All black" }, { zh: "墨", en: "All vi-charcoal" }, { zh: "屏显", en: "Black, for screens" }];
 /** 屏显: black for screens. Text is not pure white, which glows against black on a screen: the main text at 87 %
  *  white, labels and the web address at 60 % (Material's dark-theme emphasis); the mark stays full white. */
-const SCREEN_HIGH = "#DEDEDE", SCREEN_MEDIUM = "#999999";
+const SCREEN_HIGH = TOKENS["screen-high"], SCREEN_MEDIUM = TOKENS["screen-medium"];
 function syncInks(): void {
   const t = S.ptTheme;
   if (t >= 1) {
-    const ground = t === 2 ? C.charcoal : "#000000";
+    const ground = t === 2 ? C.charcoal : TOKENS["brand-black"];
     P_WHITE = ground; P_BLOCK = ground; P_PANEL = ground;
-    P_INK = "#FFFFFF"; P_TEAL = "#FFFFFF"; P_TEAL_TEXT = "#FFFFFF"; P_MARK = "#FFFFFF"; P_SAND = "#FFFFFF"; P_MUTED = "#A6A6A6";
+    P_INK = TOKENS["brand-white"]; P_TEAL = TOKENS["brand-white"]; P_TEAL_TEXT = TOKENS["brand-white"]; P_MARK = TOKENS["brand-white"]; P_SAND = TOKENS["brand-white"]; P_MUTED = TOKENS["print-muted-night"];
     if (t === 3) { P_INK = SCREEN_HIGH; P_TEAL = SCREEN_HIGH; P_TEAL_TEXT = SCREEN_MEDIUM; P_SAND = SCREEN_MEDIUM; P_MUTED = SCREEN_MEDIUM; }
   } else {
-    P_WHITE = "#FFFFFF"; P_BLOCK = C.teal; P_PANEL = C.charcoal;
-    P_INK = C.charcoal; P_TEAL = C.teal; P_TEAL_TEXT = C.tealText; P_MARK = C.ivory; P_SAND = C.sand; P_MUTED = "#6B6B6C";
+    P_WHITE = TOKENS["brand-white"]; P_BLOCK = C.teal; P_PANEL = C.charcoal;
+    P_INK = C.charcoal; P_TEAL = C.teal; P_TEAL_TEXT = C.tealText; P_MARK = C.ivory; P_SAND = C.sand; P_MUTED = TOKENS["print-muted"];
   }
 }
 /** Which step the canvas shows. A view setting: never saved, never an undo step. */
@@ -84,7 +84,7 @@ const PT_CONTENT: [string, [string, string, boolean][]][] = [
 
 /** Layer 1: the teal block with the dot mark; the person on white. Lines that are turned off leave no gap. */
 function portraitIdentity(p: Person): string {
-  const d = VI.dots, mh = S.ptMark, mw = (mh * d[2]) / d[3];
+  const mh = S.ptMark, mw = (mh * LOGO_BOX.w) / LOGO_BOX.h;
   const k = S.ptK1, x = BLOCK_W + 4, maxW = Math.max(10, PW - PM - x), small = 1.8 * k, lead = 2.6 * k;
   const ink = l1Ink();
   let s = (S.ptL1Dark ? el("panel", "第一层右侧 Layer 1 right", `<rect x="${f2(BLOCK_W)}" y="${-BLEED}" width="${f2(PW - BLOCK_W + BLEED)}" height="${f2(L1 + BLEED)}" fill="${P_PANEL}"/>`, true) : "") +
@@ -121,7 +121,7 @@ function contactEls(p: Person, x: number, bottom: number, k: number, maxW: numbe
   return s;
 }
 /** Layer 1's inks: ivory type and a sand 西顶文化 on the charcoal side, charcoal type and teal 西顶文化 on white. */
-function l1Ink(): { fg: string; co: string } { return S.ptTheme === 3 ? { fg: SCREEN_HIGH, co: SCREEN_MEDIUM } : S.ptTheme >= 1 ? { fg: "#FFFFFF", co: "#FFFFFF" } : S.ptL1Dark ? { fg: C.ivory, co: C.sand } : { fg: P_INK, co: P_TEAL_TEXT }; }
+function l1Ink(): { fg: string; co: string } { return S.ptTheme === 3 ? { fg: SCREEN_HIGH, co: SCREEN_MEDIUM } : S.ptTheme >= 1 ? { fg: TOKENS["brand-white"], co: TOKENS["brand-white"] } : S.ptL1Dark ? { fg: C.ivory, co: C.sand } : { fg: P_INK, co: P_TEAL_TEXT }; }
 /** The title line: the Chinese and English titles, each when it is turned on. */
 function roleText(p: Person): string {
   // a person with no English title shows the Chinese one where the English would stand
@@ -141,7 +141,7 @@ function photoSlot(slot: PhotoSlotP, x: number, w: number, tabX: number, content
   if (w <= 0 || h <= 0) return "";
   // the frame: the layer's field, and the clip the picture shows through
   const clip = `<clipPath id="${id}"><rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}"/></clipPath>`;
-  let s = `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="#E6E4DC"/>`;
+  let s = `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${TOKENS["photo-empty"]}"/>`;
   const pic = !!(src && content);
   if (!pic && content && h > 9 && w > 14) { const cx = x + w / 2, cy = y + h / 2 - 1.5; s += text("照片待放", cx, cy, 1.7, { anchor: "middle", fill: P_MUTED, weight: 500 }) + text(slot.brief, cx, cy + 2.5, 1.5, { anchor: "middle", fill: P_MUTED }); }
   let out = clip + el(`photo-${slot.key}`, `照片 Photo · ${slot.zh}`, s, !!S.ptLock);
@@ -181,7 +181,7 @@ function qrMark(x: number, y: number, size: number): string {
   // On a light card: dark modules on a white tile. On a dark card: white modules straight on the ground, inverted,
   // with the same four-module quiet zone kept dark around them (the tile is the ground's own colour).
   // ptQRInv 0 keeps the standard polarity on a dark card too: dark modules on a white tile, its quiet zone inside the tile
-  const dark = S.ptTheme >= 1 && S.ptQRInv !== 0, tile = dark ? P_WHITE : S.ptTheme === 3 ? SCREEN_HIGH : "#FFFFFF", ink = dark ? (S.ptTheme === 3 ? SCREEN_HIGH : "#FFFFFF") : S.ptTheme >= 1 ? "#000000" : C.charcoal;
+  const dark = S.ptTheme >= 1 && S.ptQRInv !== 0, tile = dark ? P_WHITE : S.ptTheme === 3 ? SCREEN_HIGH : TOKENS["brand-white"], ink = dark ? (S.ptTheme === 3 ? SCREEN_HIGH : TOKENS["brand-white"]) : S.ptTheme >= 1 ? TOKENS["brand-black"] : C.charcoal;
   return `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(size)}" height="${f2(size)}" fill="${tile}"/>` +
     `<path d="${QR.d}" fill="${ink}" transform="translate(${f2(x + 4 * k)} ${f2(y + 4 * k)}) scale(${f2(k)})" shape-rendering="crispEdges"/>`;
 }
@@ -252,7 +252,7 @@ function structureLabels(): string {
   if (L2 > 4) o += tag(`二 照片 · ${f2(L2)} mm`, PM, L1 + Math.min(L2 - 1.5, 4.5));
   if (L3 > 4) o += tag(`三 支柱 · ${f2(L3)} mm`, PM, L1 + L2 + Math.min(L3 - 1.5, 4.5));
   o += tag(`${f2(PW)} × ${f2(PH)} mm`, PW - PM, PH - PM, "end");
-  return `<g pointer-events="none">${o}${line(0, L1, PW, L1, "#2F8FD8", ".8 .5")}${line(0, L1 + L2, PW, L1 + L2, "#2F8FD8", ".8 .5")}</g>`;
+  return `<g pointer-events="none">${o}${line(0, L1, PW, L1, TOKENS["guide-safe"], ".8 .5")}${line(0, L1 + L2, PW, L1 + L2, TOKENS["guide-safe"], ".8 .5")}</g>`;
 }
 
 function portraitCard(p: Person, view: "structure" | "content" = ptView): string {
@@ -266,7 +266,7 @@ function portraitCard(p: Person, view: "structure" | "content" = ptView): string
   }
   return ground + portraitIdentity(p) + portraitPhotoLayer(true) + portraitPillarLayer(p) +
     // a dark card with no photo layer: a faint hairline keeps the person apart from the pillars
-    (S.ptTheme >= 1 && L2 < 0.5 ? hRule(PM, PW - PM, L1, "#FFFFFF", 0.3) : "");
+    (S.ptTheme >= 1 && L2 < 0.5 ? hRule(PM, PW - PM, L1, TOKENS["brand-white"], 0.3) : "");
 }
 /** The lines a dragged element snaps to: card edges, margins, centre lines, the block's edge and the layer borders. */
 function portraitLines(): { xs: number[]; ys: number[] } {
@@ -289,14 +289,14 @@ function portraitHandles(): string {
     `<line data-border="${k}" x1="${f2(x1)}" y1="${f2(ya)}" x2="${f2(x2)}" y2="${f2(yb)}" stroke="transparent" stroke-width="2.2" style="cursor:${cur}"><title>${BORDER_NAMES[k]}</title></line>`;
   const tab = (k: BorderKey, cx: number, cy: number, vertical: boolean): string => {
     const w = vertical ? 1.3 : 6, h = vertical ? 6 : 1.3;
-    return `<rect data-border="${k}" class="pt-grip" x="${f2(cx - w / 2)}" y="${f2(cy - h / 2)}" width="${w}" height="${h}" rx=".65" fill="#FFFFFF" stroke="#2F8FD8" stroke-width=".3" style="cursor:${vertical ? "col-resize" : "row-resize"}"><title>${BORDER_NAMES[k]}</title></rect>`;
+    return `<rect data-border="${k}" class="pt-grip" x="${f2(cx - w / 2)}" y="${f2(cy - h / 2)}" width="${w}" height="${h}" rx=".65" fill="${TOKENS["brand-white"]}" stroke="${TOKENS["guide-safe"]}" stroke-width=".3" style="cursor:${vertical ? "col-resize" : "row-resize"}"><title>${BORDER_NAMES[k]}</title></rect>`;
   };
   // the borders stay movable on a locked structure too: dragging one is a deliberate change, and the content follows it
   const l2On = L2 >= 0.5, two = S.ptPhotos !== 1 && l2On;
   // the card's own edges: the right edge sets the width, the bottom edge the height, the corner both in proportion
   const size = hit("w", PW - 0.6, 0, PW - 0.6, PH - 3, "ew-resize") + hit("h", 0, PH - 0.6, PW - 3, PH - 0.6, "ns-resize") +
     tab("w", PW - 0.9, PH / 2, true).replace("col-resize", "ew-resize") + tab("h", PW / 2, PH - 0.9, false).replace("row-resize", "ns-resize") +
-    `<rect data-border="wh" class="pt-grip" x="${f2(PW - 2.4)}" y="${f2(PH - 2.4)}" width="2" height="2" rx=".4" fill="#FFFFFF" stroke="#2F8FD8" stroke-width=".3" style="cursor:nwse-resize"><title>${BORDER_NAMES.wh}</title></rect>`;
+    `<rect data-border="wh" class="pt-grip" x="${f2(PW - 2.4)}" y="${f2(PH - 2.4)}" width="2" height="2" rx=".4" fill="${TOKENS["brand-white"]}" stroke="${TOKENS["guide-safe"]}" stroke-width=".3" style="cursor:nwse-resize"><title>${BORDER_NAMES.wh}</title></rect>`;
   return `<g data-pt-handles="1">` + size +
     hit("block", xb, -BLEED, xb, y1, "col-resize") + (two ? hit("split", xs, y1, xs, y2, "col-resize") : "") +
     hit("l1", -BLEED, y1, PW + BLEED, y1, "row-resize") + (l2On ? hit("l2", -BLEED, y2, PW + BLEED, y2, "row-resize") : "") +
@@ -355,7 +355,7 @@ function renderPtControls(): void {
       `<label class="check"><input type="checkbox" data-content="${id}"${shown(id) ? " checked" : ""}> ${esc(label)}</label>`).join("")}</div>`).join("");
 }
 function portraitGuides(): string {
-  return `<rect x="${-BLEED}" y="${-BLEED}" width="${PW + 2 * BLEED}" height="${PH + 2 * BLEED}" fill="none" stroke="#9AA5A3" stroke-width=".12"/>` +
+  return `<rect x="${-BLEED}" y="${-BLEED}" width="${PW + 2 * BLEED}" height="${PH + 2 * BLEED}" fill="none" stroke="${TOKENS["print-crop"]}" stroke-width=".12"/>` +
     `<rect x="0" y="0" width="${PW}" height="${PH}" fill="none" stroke="${C.trim}" stroke-width=".2"/>` +
     `<rect x="${SAFE}" y="${SAFE}" width="${PW - 2 * SAFE}" height="${PH - 2 * SAFE}" fill="none" stroke="${C.safe}" stroke-width=".18" stroke-dasharray=".8 .6"/>` +
     line(-BLEED, L1, PW + BLEED, L1, C.safe, ".6 .4") + line(-BLEED, L1 + L2, PW + BLEED, L1 + L2, C.safe, ".6 .4");
@@ -408,7 +408,7 @@ function portraitFileSvg(p: Person): string {
   svg.setAttribute("width", `${PW + 2 * pad}mm`);
   svg.setAttribute("height", `${PH + 2 * pad}mm`);
   svg.querySelectorAll("[style]").forEach((e) => { if ((e as HTMLElement).style.display === "none") e.remove(); else e.removeAttribute("style"); });
-  const defs = (["vi-dots", "vi-zh"] as const).map((id) => `<path id="${id}" d="${document.getElementById(id)?.getAttribute("d") ?? ""}"/>`).join("");
+  const defs = (["vi-zh"] as const).map((id) => `<path id="${id}" d="${document.getElementById(id)?.getAttribute("d") ?? ""}"/>`).join("");
   const body = new XMLSerializer().serializeToString(svg).replace(/<svg([^>]*)>/, `<svg$1><defs>${defs}</defs>`);
   host?.remove();
   return `<?xml version="1.0" encoding="UTF-8"?>\n${body}`;
@@ -666,7 +666,7 @@ function ratioLines(): { xs: number[]; ys: number[] } {
 let ptRatioLines = false;
 function ratioGuides(): string {
   if (!ptRatioLines && ptView !== "structure") return "";
-  const { xs, ys } = ratioLines(), sym = ratioOf().sym, col = "#B8925F";
+  const { xs, ys } = ratioLines(), sym = ratioOf().sym, col = TOKENS["tool-ratio"];
   let o = "";
   for (const x of xs) o += line(x, -BLEED, x, PH + BLEED, col, "1.2 .8") + text(sym, x + 0.6, PH - 1.2, 1.6, { fill: col, weight: 600 });
   for (const y of ys) o += line(-BLEED, y, PW + BLEED, y, col, "1.2 .8") + text(sym, 0.6, y - 0.6, 1.6, { fill: col, weight: 600 });
@@ -999,8 +999,7 @@ function fitS(p: Person): void {
 /** The logo and the photo labels, the same in every direction. */
 function fitCommon(): void {
   // the logo: as tall as the block's width allows, inside the layer's margins
-  const d = VI.dots;
-  if (BLOCK_W > 5) S.ptMark = Math.round(Math.max(4, Math.min(((BLOCK_W - 4) * d[3]) / d[2], L1 - 2 * PM, 40)) * 2) / 2;
+  if (BLOCK_W > 5) S.ptMark = Math.round(Math.max(4, Math.min(((BLOCK_W - 4) * LOGO_BOX.h) / LOGO_BOX.w, L1 - 2 * PM, 40)) * 2) / 2;
   // layer 2: the labels follow the photo layer's height
   S.ptK2 = Math.round(Math.min(1.4, Math.max(0.7, L2 / 22)) * 100) / 100;
 }
@@ -1785,8 +1784,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document
 let ptSafe = ((): boolean => { try { return localStorage.getItem("xd-pt-safe") === "1"; } catch { return false; } })();
 function safeZones(): string {
   const top = PH * 0.13, bottom = PH * 0.18, band = (y: number, h: number, t: string): string =>
-    `<rect x="0" y="${f2(y)}" width="${f2(PW)}" height="${f2(h)}" fill="#E0457B" fill-opacity=".16"/>` +
-    `<text x="${f2(PW / 2)}" y="${f2(y + h / 2 + 0.6)}" font-size="1.6" text-anchor="middle" fill="#E0457B" font-family="${SANS}">${t}</text>`;
+    `<rect x="0" y="${f2(y)}" width="${f2(PW)}" height="${f2(h)}" fill="${TOKENS["guide-trim"]}" fill-opacity=".16"/>` +
+    `<text x="${f2(PW / 2)}" y="${f2(y + h / 2 + 0.6)}" font-size="1.6" text-anchor="middle" fill="${TOKENS["guide-trim"]}" font-family="${SANS}">${t}</text>`;
   return band(0, top, "平台界面 · 顶部 13%") + band(PH - bottom, bottom, "平台界面 · 底部 18%") +
-    `<line x1="0" y1="${f2(PH - PH * 0.13)}" x2="${f2(PW)}" y2="${f2(PH - PH * 0.13)}" stroke="#E0457B" stroke-width=".15" stroke-dasharray=".6 .5"/>`;
+    `<line x1="0" y1="${f2(PH - PH * 0.13)}" x2="${f2(PW)}" y2="${f2(PH - PH * 0.13)}" stroke="${TOKENS["guide-trim"]}" stroke-width=".15" stroke-dasharray=".6 .5"/>`;
 }

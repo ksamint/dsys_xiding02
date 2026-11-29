@@ -1,5 +1,6 @@
 import qrcode from "qrcode-generator";
 import { esc } from "./l10n";
+import { TOKENS } from "./tokens";
 
 /** A QR code as SVG: black modules on a white plate with its quiet zone, whatever the page's theme, so every phone reads it. */
 export function qrSvg(text: string, label: string): string {
@@ -15,5 +16,5 @@ export function qrSvg(text: string, label: string): string {
     }
   }
   const size = n + quiet * 2;
-  return `<svg class="xd-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><rect width="${size}" height="${size}" fill="#FFFFFF"/><path d="${d}" fill="#000000"/></svg>`;
+  return `<svg class="xd-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><rect width="${size}" height="${size}" fill="${TOKENS["brand-white"]}"/><path d="${d}" fill="${TOKENS["brand-black"]}"/></svg>`;
 }

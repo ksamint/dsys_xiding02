@@ -1,3 +1,4 @@
+import { TOKENS } from "./tokens.js";
 // Temporary replacements, kept in memory for this visit only (nothing is saved or sent): another photo for the 空
 // composition, another mark, another 西頂廣仁宮. A reload goes back to the 西顶 originals. The card draws a replaced
 // mark or name inside the box the original would take, kept whole and centred.
@@ -38,7 +39,7 @@ export async function photoData(file: File): Promise<string> {
     c.height = Math.max(1, Math.round(img.naturalHeight * k));
     const ctx = c.getContext("2d");
     if (!ctx) throw new Error("no canvas");
-    ctx.fillStyle = "#FFFFFF";
+    ctx.fillStyle = TOKENS["brand-white"];
     ctx.fillRect(0, 0, c.width, c.height);
     ctx.drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", 0.9);

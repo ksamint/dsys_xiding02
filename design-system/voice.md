@@ -99,7 +99,6 @@ Xiding copy is restrained, concrete and sourced. It says what is here and what h
 - 北京“五顶”之一，西边的这一座，供奉碧霞元君。
 - 清康熙五十一年（1712）更名广仁宫。
 - 北京市海淀区曙光街道西顶路西顶庙。
-- 占地约 7,000 ㎡。
 
 ## 写法 Mechanics
 
@@ -107,7 +106,6 @@ Xiding copy is restrained, concrete and sourced. It says what is here and what h
 - 标题：说一件事实、一个动作或一个问题，两行以内，在逗号处断行，行末留足三个字。
 - 版面：一屏一个观点，大字和图形优先，注释少。
 - 标点：中文用全角；句子用句号收尾；全文无感叹号、无表情符号。
-- 数字：阿拉伯数字加单位，「约 7,000 ㎡」「90 × 54 mm」；中文与数字、拉丁字母之间空一格。
 - 标识和版面里并列的两个名字之间，用双点（pair dot）。切片标题的纯文字里用「｜」。
 - 人：先中文名，后拼音，职务中英并列：「李四 Li Si　院长 Dean」。
 - English: short declaratives, present tense, concrete nouns, sentence case.

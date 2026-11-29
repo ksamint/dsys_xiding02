@@ -3,6 +3,7 @@ import { customLogo, drawContain } from "./custom.js";
 import { drawPhoto, photoFor, type Photo } from "./photos.js";
 import { encode, type QrMatrix } from "./qr.js";
 import { WORDMARK, WORDMARK_H, WORDMARK_W } from "./wordmark-data.js";
+import { TOKENS } from "./tokens.js";
 
 // The share card, 1080 × 1440 (3:4), in two layouts from dsys_xiding02:
 //
@@ -17,12 +18,12 @@ import { WORDMARK, WORDMARK_H, WORDMARK_W } from "./wordmark-data.js";
 export const CARD_W = 1080;
 export const CARD_H = 1440;
 
-const TEAL = "#628F8A";
-const WHITE = "#FFFFFF";
-const BLACK = "#000000";
-const PAPER = "#EEF2F1";
-const MUTED = "#4E5A58";
-const LINE = "#CDD6D4";
+const TEAL = TOKENS["brand-teal"];
+const WHITE = TOKENS["brand-white"];
+const BLACK = TOKENS["brand-black"];
+const PAPER = TOKENS["paper"];
+const MUTED = TOKENS["muted"];
+const LINE = TOKENS["line"];
 export const SERIF = '"Noto Serif SC", "Songti SC", "STSong", SimSun, serif';
 export const SANS = '"Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
@@ -40,8 +41,8 @@ export const SIZES: Record<Layout, { w: number; h: number }> = {
 /** 边框: the white around and between things. On the cards a mat round the whole; on the nameplate, the margins and gaps. */
 export const BORDER_DEFAULT: Record<Layout, number> = { scroll: 0, band: 0, sign: 32, square: 0 };
 export const BORDER_MAX = 120;
-const VI_TEAL = "#559895";
-const VI_CHARCOAL = "#404041";
+const VI_TEAL = TOKENS["vi-teal"];
+const VI_CHARCOAL = TOKENS["vi-charcoal"];
 export type Way = "teal" | "night" | "ink" | "tealInk";
 export type Dots = "round" | "square";
 
@@ -398,16 +399,17 @@ export function drawCard(ctx: CanvasRenderingContext2D, c: CardInput): Drawn {
 }
 
 /**
- * 门牌, after the temple's nameplate: the mark in a teal square; then one charcoal panel to the right end holding the
- * name and the code with its label. 边框 sets the white margin and the gap after the square. The code is white on the
+ * 门牌, after the temple's nameplate: the mark on a teal field; then one charcoal panel to the right end holding the
+ * name and the code with its label. The field and the panel run to the sign's edges, so the dots have one background
+ * (logo.md L6.7): there is no white margin round them. 边框 sets the gap between the field and the panel. The code is white on the
  * panel (反白) or black on a white tile (白底); either way it keeps four modules of its own ground on every side.
  */
 function sign(ctx: CanvasRenderingContext2D, c: CardInput): Drawn {
   const { look } = c;
   const { w: W, h: H } = SIZES.sign;
   const gapB = borderOf(look);
-  // The outer margin is the white edge; the gap after the square stays whatever the edge.
-  const b = edgeOn(look) ? gapB : 0;
+  // No outer margin: a white edge round the square would put the dots on a second background (logo.md L6.7).
+  const b = 0;
   const boxes: Drawn["boxes"] = {};
   const square = { teal: VI_TEAL, night: BLACK, ink: PAPER, tealInk: PAPER }[look.way];
   const dots = { teal: WHITE, night: WHITE, ink: BLACK, tealInk: TEAL }[look.way];
@@ -520,7 +522,7 @@ function sign(ctx: CanvasRenderingContext2D, c: CardInput): Drawn {
   };
 }
 
-const IVORY = "#F3F1E8"; // vi-ivory, the VI's paper
+const IVORY = TOKENS["vi-ivory"]; // vi-ivory, the VI's paper
 
 export type SquareStyle = "dot" | "blank" | "seal";
 
@@ -693,7 +695,7 @@ function sqGallery(ctx: CanvasRenderingContext2D, c: CardInput, photo: Photo): D
 
   // The photo.
   const pBox: Box = { x: m, y: m, w: colX - gut - m, h: photoB - m };
-  boxes.photo = place(ctx, pBox, editOf(look, "photo"), () => drawPhoto(ctx, photo, pBox.x, pBox.y, pBox.w, pBox.h, look.way === "night" ? "#1A1A1A" : LINE));
+  boxes.photo = place(ctx, pBox, editOf(look, "photo"), () => drawPhoto(ctx, photo, pBox.x, pBox.y, pBox.w, pBox.h, look.way === "night" ? TOKENS["photo-night"] : LINE));
 
   // The lockup: the mark, then 西頂廣仁宮 over XIDING GUANGREN TEMPLE, the pair centred on the mark.
   const mBox: Box = { x: m, y: foot - lockH, w: markWidth(lockH), h: lockH };

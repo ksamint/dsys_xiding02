@@ -10,7 +10,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top__in { display: flex; align-items: center; gap: 28px; min-height: 60px; }
 .top__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .top__brand .xd-mark { height: 30px; }
-.top__brand b { font: 700 20px/1 var(--font-serif); letter-spacing: .08em; }
 .top__nav { display: flex; gap: 28px; margin-left: auto; }
 .top__nav a { padding: 12px 0; font: 500 11px/1 var(--font-sans); letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; text-decoration: none; color: var(--muted); transition: color .15s; }
 :root[lang="zh-Hant"] .top__nav a, :root[lang="zh-Hans"] .top__nav a { font-size: 13px; letter-spacing: .32em; }
@@ -19,7 +18,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Hero: the mark alone on teal, then the one line. */
 .hero__field { display: grid; justify-items: center; gap: clamp(28px, 4vw, 48px); padding-block: clamp(64px, 10vw, 136px); padding-inline: 24px; background: var(--brand-teal); color: var(--brand-white); text-align: center; }
-.hero__lockup { width: min(100%, 620px); margin: 0; }
+.hero__mark { height: clamp(240px, 56vw, 380px); margin: 0; }
 .hero__line { font: 500 clamp(15px, 2vw, 24px)/1.5 var(--font-display); letter-spacing: .5em; margin-right: -.5em; color: rgba(255, 255, 255, .86); }
 :root[lang="en"] .hero__line { font-size: clamp(18px, 2.3vw, 28px); letter-spacing: .02em; margin-right: 0; font-style: italic; }
 .say { font: 500 clamp(26px, 4.4vw, 54px)/1.6 var(--font-display); letter-spacing: .12em; }

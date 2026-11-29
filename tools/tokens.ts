@@ -178,7 +178,8 @@ export interface Copy { name: string; theme: string; here: string; tokens: strin
 
 const declarations = (css: string): Map<string, string> =>
   new Map([...css.matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/gi)].map((m) => [m[1] ?? "", (m[2] ?? "").trim()]));
-const norm = (v: string): string => v.replace(/\s+/g, " ").trim().toUpperCase();
+// an alias is the same in tokens.json ({name}) and in CSS (var(--name))
+const norm = (v: string): string => v.replace(/^\{([A-Za-z0-9_.-]+)\}$/, "var(--$1)").replace(/\s+/g, " ").trim().toUpperCase();
 
 /** Every token a page stylesheet (src/shared/base.css) declares again, in its light :root and its dark block. */
 export function copiesIn(css: string, t: Tokens): Copy[] {

@@ -3,7 +3,7 @@ import { type Locale, esc, t, tr } from "../shared/l10n";
 import { exportGroup } from "../shared/export-ui";
 import { langSwitch } from "../shared/lang-switch";
 import { qrSvg } from "../shared/qr";
-import { lockupSvg, markSvg } from "../shared/mark";
+import { markSvg } from "../shared/mark";
 import { systemHtml } from "../shared/system";
 import { brandPairHtml } from "../shared/brand-pair";
 import { copyButton } from "../shared/plain";
@@ -35,7 +35,7 @@ export function sheet(locale: Locale, eventsUrl = ""): string {
     : "";
   const where = closing.headline[key(locale)].map((l) => `<span>${l}</span>`).join("");
   return `<article class="sheet" aria-label="${esc(`${tr(brand.name, locale)} ${tr(ui.overview, locale)}`)}">
-<header class="op-top"><div class="op-top__field" aria-hidden="true">${markSvg({ style: "ring" })}</div><div class="op-top__id"><h1 class="op-top__lockup">${lockupSvg({ title: tr(brand.name, locale) })}</h1><p class="op-top__line">${tr(thesis.line, locale)}</p></div></header>
+<header class="op-top"><div class="op-top__field" aria-hidden="true">${markSvg({ style: "ring" })}</div><div class="op-top__id"><h1 class="op-top__mark">${markSvg({ title: tr(brand.name, locale), tight: true })}</h1><p class="op-top__line">${tr(thesis.line, locale)}</p></div></header>
 <section class="op-two">
 <div class="op-cell">${head("1", tr(who.label, locale))}<h2 class="op-name">${tr(brand.name, locale)}</h2><p class="op-verse">${tr(who.verse, locale)}</p></div>
 <div class="op-cell">${head("2", tr(brands.label, locale))}${brandPairHtml(locale)}</div>

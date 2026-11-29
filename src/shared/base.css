@@ -1,7 +1,10 @@
 /* 西顶 XIDING — tokens and shared pieces. Values come from the 西顶 XIDING design system (tokens.json, bundle.css).
    Layout concept: quiet. One image or one field and one line per view; black and paper carry the page, temple teal
    appears once; display type is set light and wide, and everything else is a whisper in small tracked capitals. */
-:root {
+/* @tokens:begin */
+/* Generated from design-system/tokens.json by tools/tokens-sync.ts: do not edit; run npm run tokens:apply. */
+/* 西顶 XIDING — generated from tokens.json */
+:root, [data-theme="light"] {
   --paper: #EEF2F1;
   --surface: #FFFFFF;
   --ink: #000000;
@@ -13,36 +16,49 @@
   --brand-teal: #628F8A;
   --brand-black: #000000;
   --brand-white: #FFFFFF;
-
-  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
-  --font-sans: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  /* Figures and Latin display: a light, high-contrast serif. An addition to the design system, for 1, 2, 3, X and English headlines. */
-  --font-figure: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
-  --font-display: var(--font-serif);
-
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-20: 20px;
-  --space-24: 24px;
-  --space-40: 40px;
-  --space-72: 72px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
+  --guide-trim: #E0457B;
+  --guide-safe: #2F8FD8;
+  --vi-teal: #559895;
+  --vi-red: #A14A49;
+  --vi-sand: #C3A585;
+  --vi-mauve: #8A7E84;
+  --vi-ivory: #F3F1E8;
+  --vi-charcoal: #404041;
+  --vi-teal-deep: #223F3E;
+  --print-crop: #9AA5A3;
+  --print-muted: #6B6B6C;
+  --print-muted-night: #A6A6A6;
+  --screen-high: #DEDEDE;
+  --screen-medium: #999999;
+  --photo-empty: #E6E4DC;
+  --photo-night: #1A1A1A;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.18), 0 10px 28px -10px rgba(0,0,0,.35);
+  --shadow-thumb: 0 1px 2px rgba(0,0,0,.15);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #000000;
-    --surface: #141B1A;
-    --ink: #FFFFFF;
-    --muted: #A9B6B3;
-    --line: #2C3836;
-    --teal: #7FA9A3;
-    --teal-text: #9CC2BC;
-    --focus: #9CC2BC;
-    color-scheme: dark;
-  }
+:root:not([data-theme="light"]) {
+  --paper: #000000;
+  --surface: #141B1A;
+  --ink: #FFFFFF;
+  --muted: #A9B6B3;
+  --line: #2C3836;
+  --teal: #7FA9A3;
+  --teal-text: #9CC2BC;
+  --focus: #9CC2BC;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
+  color-scheme: dark;
+}
 }
 :root[data-theme="dark"] {
   --paper: #000000;
@@ -53,9 +69,88 @@
   --teal: #7FA9A3;
   --teal-text: #9CC2BC;
   --focus: #9CC2BC;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
   color-scheme: dark;
 }
+:root {
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-72: 72px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-full: 50%;
+  --mark-width: 838.06;
+  --mark-height: 1356;
+  --mark-dot: 26.48;
+  --mark-point: 4;
+  --mark-ring: 6;
+  --mark-pair: 20.49;
+  --mark-clear: 140;
+  --card-width: 90mm;
+  --card-height: 54mm;
+  --card-bleed: 2mm;
+  --card-safe: 4mm;
+  --card-margin: 6mm;
+  --card-name: 4.8mm;
+  --card-small: 2.1mm;
+  --card-lead: 3.4mm;
+  --border-hair: 1px;
+  --border-rule: 2px;
+  --duration-control: 0.15s;
+  --duration-dot: 0.18s;
+  --duration-field: 0.35s;
+  --opacity-secondary: 0.62;
+  --opacity-label: 0.55;
+  --tool-guide: #C7409B;
+  --tool-group-blue: #2F6FDE;
+  --tool-group-orange: #D2691E;
+  --tool-group-violet: #7A4FD0;
+  --tool-ref: #16A3B8;
+  --tool-label: #1D2B2A;
+  --tool-ratio: #B8925F;
+  --tool-dg-line: #6FA9D8;
+  --tool-dg-clear: #E8799E;
+  --tool-dg-dim: #A8A69E;
+  --tool-dg-text: #C9C6BC;
+  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-sans: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-figure: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
+:root {
+  --paper-light: #EEF2F1;
+  --paper-dark: #000000;
+  --surface-light: #FFFFFF;
+  --surface-dark: #141B1A;
+  --ink-light: #000000;
+  --ink-dark: #FFFFFF;
+  --muted-light: #4E5A58;
+  --muted-dark: #A9B6B3;
+  --line-light: #CDD6D4;
+  --line-dark: #2C3836;
+  --teal-light: #628F8A;
+  --teal-dark: #7FA9A3;
+  --teal-text-light: #3D6560;
+  --teal-text-dark: #9CC2BC;
+  --focus-light: #2F5B56;
+  --focus-dark: #9CC2BC;
+}
+/* @tokens:end */
+:root {
+  /* Display type: the serif, or for 1, 2, 3, X and English headlines the figure face (--font-figure, a token). */
+  --font-display: var(--font-serif);
+}
 :root[lang="en"] { --font-display: var(--font-figure); }
+/* Traditional Chinese: the same faces in their TC cuts, a language variant of the serif and sans tokens. */
 :root[lang="zh-Hant"] {
   --font-serif: "Noto Serif TC", "Noto Serif SC", "Songti TC", PMingLiU, serif;
   --font-sans: "Instrument Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
@@ -129,12 +224,9 @@ button { font: inherit; color: inherit; }
 .xd-export__btn:disabled { color: var(--muted); cursor: default; }
 .xd-export__sep { color: var(--line); }
 
-/* The master lockup: mark, 西顶, XIDING and the brand row, in the surrounding colour. */
-.xd-lockup { display: block; width: 100%; height: auto; }
-/* On first view the dots assemble one by one, then the words settle in. Nothing moves in print or with reduced motion. */
+/* The mark on first view: its dots assemble one by one. Nothing moves in print or with reduced motion.
+   The mark has no lockup: 西顶 and XIDING are not set beside it. */
 @keyframes xd-dot-in { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
-@keyframes xd-words-in { from { opacity: 0; } to { opacity: 1; } }
-.xd-lockup--assemble circle { transform-box: fill-box; transform-origin: center; animation: xd-dot-in .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
-.xd-lockup--assemble .xd-lockup__words { animation: xd-words-in .9s ease-out .7s both; }
-@media (prefers-reduced-motion: reduce) { .xd-lockup--assemble circle, .xd-lockup--assemble .xd-lockup__words { animation: none; } }
-@media print { .xd-lockup--assemble circle, .xd-lockup--assemble .xd-lockup__words { animation: none; } }
+.xd-mark--assemble circle { transform-box: fill-box; transform-origin: center; animation: xd-dot-in .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+@media (prefers-reduced-motion: reduce) { .xd-mark--assemble circle { animation: none; } }
+@media print { .xd-mark--assemble circle { animation: none; } }

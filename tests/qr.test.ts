@@ -10,8 +10,9 @@ const { capacity, encode } = (await import(`${SRC}qr.ts`)) as {
   capacity(ecl?: string): number;
   encode(text: string, ecl?: string): { size: number; version: number; modules: boolean[][] };
 };
-const { MARK_BOX, MARK_DOTS } = (await import(`${SRC}mark-data.ts`)) as {
+const { MARK_BOX, MARK_DOTS, MARK_R } = (await import(`${SRC}mark-data.ts`)) as {
   MARK_BOX: { w: number; h: number };
+  MARK_R: number;
   MARK_DOTS: unknown[];
 };
 
@@ -48,11 +49,16 @@ test("the encoder's codes read back exactly, Chinese and long text included", ()
   assert.ok(capacity("M") >= 900, "capacity M holds the longest case");
 });
 
-test("the mark is the design system's: 40 dots in the 844 × 1356 box", () => {
+test("the mark is the design system's master: its 40 circles and its box", () => {
+  const logo = JSON.parse(readFileSync("design-system/logo.json", "utf8")) as { marks: { x: number; y: number; r: number; half: number; alive: boolean }[] };
+  const live = logo.marks.filter((m) => m.alive);
+  const r2 = (v: number): number => Math.round(v * 100) / 100;
+  const want = live.flatMap((m) => (m.half > 0 ? [[r2(m.x - m.half), m.y], [r2(m.x + m.half), m.y]] : [[m.x, m.y]]));
   assert.equal(MARK_DOTS.length, 40);
-  assert.deepEqual([MARK_BOX.w, MARK_BOX.h], [844, 1356]);
-  const tokens = readFileSync("design-system/tokens.json", "utf8");
-  assert.ok(tokens.includes('"mark-width"') && /"value": 844\b|"value": "844"/.test(tokens), "tokens.json holds the mark width 844");
+  assert.deepEqual((MARK_DOTS as [number, number, number][]).map(([x, y]) => [x, y]), want);
+  const tokens = Object.fromEntries((JSON.parse(readFileSync("design-system/tokens.json", "utf8")) as { mark: { tokens: { name: string; value: string }[] } }).mark.tokens.map((t) => [t.name, Number(t.value)]));
+  assert.deepEqual([MARK_BOX.w, MARK_BOX.h], [tokens["mark-width"], tokens["mark-height"]]);
+  assert.equal(MARK_R, live[0]?.r);
 });
 
 test("the wordmark is the VI's 西頂廣仁宮: every outline path of chinese-wordmark-teal.svg is in wordmark-data.ts", () => {

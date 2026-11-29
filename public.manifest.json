@@ -60,9 +60,9 @@
     "cards/xiding-qr/web/photos/hall.jpg": "402fa1c9e68350885455ba454f9996b454f564045a6aefdd764a51ae54124464",
     "cards/xiding-qr/web/photos/plaque.jpg": "05ee4d94c749ed66b9d693a98c928e396fad41ceb4c5f76939c6d46ebc7c5d3f",
     "cards/xiding-qr/web/photos/ridge.jpg": "72c8289bec8f804736795390ebd2ab0dab1471941c8b875c40d1c40008334c34",
-    "design-system/assets/Logos/xiding-avatar-teal.png": "7f2aa242d1265714fdee3fcece22593901cdae65748e09f99acd6fdfd90b4729",
-    "design-system/assets/Logos/xiding-mark-teal-dot.png": "71eacaefba158faa18e3a4f942d3ef6d182943f5cc4e1fbec40543406eac29ef"
+    "design-system/assets/Logos/xiding-avatar-teal.png": "7149dbe6b67e7ac6f71e24eabb617535700c7812d243d828ed24c07782d27d9b",
+    "design-system/assets/Logos/xiding-mark-teal-dot.png": "e62c4f3644868146dca21f4bfaf0a87bc95b4cfc83d5324109f47981d2a18a7c"
   },
-  "binariesNote": "Each binary was looked at by a person before it was listed: logos, the palette, the two brand-book pages and the preview (logo, palette, the temple nameplate; no contact details). Re-list a file only after looking at its new bytes. The brand-book PDF stays private until the licences of its embedded fonts (Times New Roman, Adobe Song Std) are confirmed.",
+  "binariesNote": "Each binary was looked at by a person before it was listed: logos, the palette, the two brand-book pages and the preview (logo, palette, the temple nameplate; no contact details). Re-list a file only after looking at its new bytes. The brand-book PDF stays private until the licences of its embedded fonts (Times New Roman, Adobe Song Std) are confirmed. The two logo PNGs, redrawn at the master geometry (logo.json version 3, B+C 推荐稿), were looked at and approved by the owner on 2026-11-29.",
   "rewriteNote": "The export can rewrite text (`rewrite`), refuse addresses (`forbidden`) and rebuild what a rewrite changed (`regenerate`), all listed here. They are empty: the owner decided on 2026-11-24 that the public copy keeps the project's real addresses and links (it briefly replaced them with example.org the same day)."
 }

@@ -10,6 +10,7 @@ import { stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";
 import qrcode from "qrcode-generator";
 import { cardOutlines } from "./card-geometry.ts";
+import { fillTokens } from "./tokens-sync.ts";
 
 const args = process.argv.slice(2), pi = args.indexOf("--people");
 const peopleFile = pi >= 0 ? args[pi + 1] : undefined;
@@ -26,7 +27,7 @@ const CARD = "cards/xiding-card";
 
 // 1. the VI's outlines
 const outlines = cardOutlines(readFileSync(join(viDir, "brand-assets/logo-lockup-teal.svg"), "utf8"));
-const defs = `<path id="vi-dots" d="${outlines.dotsPath}"/>\n<path id="vi-zh" d="${outlines.zhPath}"/>`;
+const defs = `<path id="vi-zh" d="${outlines.zhPath}"/>`;
 
 // 2. the Rust snap engine, as WebAssembly
 const manifest = join(CARD, "engine/Cargo.toml");
@@ -82,5 +83,7 @@ for (const [k, v] of [["{{DEFS}}", defs], ["{{BUNDLE}}", bundleSafe], ["{{SCRIPT
   must(page.split(k).length === 2, `template placeholder ${k} must occur once`);
   page = page.replace(k, () => v);
 }
+// colours the page names in its text, from design-system/tokens.json
+page = fillTokens(page);
 writeFileSync(outFile, page);
 console.log(`card written: ${outFile} (${(page.length / 1024).toFixed(1)} KB, wasm ${(wasm.length / 1024).toFixed(1)} KB, ${usePrivate ? "private people" : "sample people"})`);

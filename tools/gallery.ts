@@ -42,7 +42,8 @@ export function buildGallery(): Card[] {
   const rows = cards.map((c) => `<section><h2>${c.group} · ${c.name}</h2><div class="pair">${["light", "dark"].map((t) =>
     `<iframe src="components/${c.name}.${t}.html" style="width:${c.width}px;height:${c.height}px" loading="lazy"></iframe>`).join("")}</div></section>`).join("\n");
   writeFileSync(join(OUT, "index.html"), `<!doctype html><meta charset="utf-8"><title>Xiding gallery</title>
-<style>body{margin:24px;font:14px system-ui;background:#ddd}h2{font-size:13px;margin:24px 0 8px}.pair{display:flex;gap:16px;flex-wrap:wrap}iframe{border:0;background:#fff}</style>
+<link rel="stylesheet" href="tokens.css">
+<style>body{margin:24px;font:14px system-ui;background:var(--line)}h2{font-size:13px;margin:24px 0 8px}.pair{display:flex;gap:16px;flex-wrap:wrap}iframe{border:0;background:var(--brand-white)}</style>
 ${rows}`);
   return cards;
 }
