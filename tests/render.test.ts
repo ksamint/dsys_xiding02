@@ -87,11 +87,11 @@ test("the three languages really differ, and each uses its own script", () => {
   assert.ok(en.includes('<span class="bp__name">Xiding Insights</span><span class="bp__alt">西顶新知</span>'));
   assert.ok(hans.includes('<span class="bp__name">西顶时光</span><span class="bp__alt">XIDING LIFESTYLE</span>'));
   for (const html of [en, hant, hans]) assert.ok(!/人生|>Life</.test(html), "life is no longer one of the things");
-  // The logo is artwork and keeps 西顶 in every language; the words around it follow the reader's script.
-  const words = (html: string): string => html.replace(/<svg class="xd-lockup[\s\S]*?<\/svg>/g, "");
-  assert.ok(hant.includes("xd-lockup") && hans.includes("xd-lockup"), "the cover carries the master lockup");
-  assert.ok(!words(hant).includes("西顶") && words(hant).includes("西頂"));
-  assert.ok(!words(hans).includes("西頂") && words(hans).includes("西顶"));
+  // The cover carries the mark alone (logo standard L1): no lockup, so no 西顶 drawn as type beside it.
+  // Every word on the page follows the reader's script.
+  for (const html of [en, hant, hans]) assert.ok(html.includes('class="xd-mark xd-mark--assemble"') && !html.includes("xd-lockup"), "the cover carries the mark alone");
+  assert.ok(!hant.includes("西顶") && hant.includes("西頂"));
+  assert.ok(!hans.includes("西頂") && hans.includes("西顶"));
 });
 
 test("the site gives each brand its field, its three services and its three lines", () => {
@@ -164,7 +164,7 @@ test("the overview carries the whole architecture on one page, in every language
     assert.ok(!/undefined|\[object Object\]|NaN/.test(html), locale);
     assert.equal((html.match(/class="op-plate /g) ?? []).length, 3, `${locale}: three pillars`);
     assert.equal((html.match(/<li>/g) ?? []).length, 12, `${locale}: twelve modules`);
-    assert.ok(html.includes('class="op-top__lockup"') && html.includes('xd-lockup') && html.includes('sys__row--eco') && html.includes('sys__row--sol'), `${locale}: the logo and the ecosystem`);
+    assert.ok(html.includes('class="op-top__mark"') && !html.includes('xd-lockup') && html.includes('sys__row--eco') && html.includes('sys__row--sol'), `${locale}: the logo and the ecosystem`);
     assert.ok(!html.includes("op-corner") && !html.includes(">XIDING<") && !html.includes("西顶艺术</text>"), `${locale}: the top is the logo and one line, nothing else`);
     assert.ok(html.includes('class="op-top__line"') && html.includes('class="xd-qr"') && html.includes('class="sys"'));
   }

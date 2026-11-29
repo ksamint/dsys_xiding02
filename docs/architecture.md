@@ -4,7 +4,7 @@ Status: agreed for now on 2026-11-14; the brands updated on 2026-11-17 and, afte
 
 ## The opening
 
-Only two things: 西顶, and one line, being redrafted (2026-11-19). The same lockup
+Only two things: the mark, and one line, being redrafted (2026-11-19). The same mark
 opens the deck (slide 2), the site and the overview.
 
 ## 1 – 2 – 3 – X
@@ -61,10 +61,10 @@ with a picture each. Headline: AI原生　西顶先行.
 
 ## The logo
 
-The logo is the mark and 西顶 from the design system's wide lockup, 西顶 spanning dot rows B to E. Nothing else
-sits with it at the top of a page: on the deck's cover, the site's opening and the overview it is the logo and at
-most one line. The full lockup (XIDING on row G, the brand row on row H) stays available in
-`lockupSvg`. The logo is artwork: it keeps 西顶 in every language.
+The logo is the mark alone (`markSvg` in `src/shared/mark.ts`); it has no lockup since 2026-11-28
+(`design-system/logo.md`, L1 and L5). Nothing else sits with it at the top of a page: on the deck's cover, the site's
+opening and the overview it is the mark and at most one line. Its accessible name is the brand's name in the reader's
+language.
 
 The overview's head pairs the logo and its one line on the left margin with the mark large in the design system's
 open-ring style on the right (its style for large, quiet uses), both centred on the band's height. Every closing names the place as 西顶庙 alone.

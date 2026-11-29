@@ -36,7 +36,7 @@ test("card page: built from the template, with the engine and outlines embedded"
   assert.ok(!page.includes("{{"), "every placeholder filled");
   assert.match(page, /<title>西頂廣仁宮 名片<\/title>/);
   assert.match(page, /const SNAP_WASM_B64 = "AGFzbQ/, "wasm embedded");
-  assert.match(page, /<path id="vi-dots" d="M/);
+  assert.ok(!page.includes('id="vi-dots"'), "the mark is drawn from the one source, not the VI's dot shapes");
   assert.match(page, /<path id="vi-zh" d="M/);
   assert.ok(page.includes("window.Xiding"), "design system bundle for the before card");
   for (const id of ["undo-list", "x-pdf", "x-svg", "x-page", "x-json", "x-import", "p-x", "undo", "redo", "t-icons", "t-crop", "t-align", "v-save", "hist", "b-engine", "p-group", "p-ungroup", "p-lock", "p-dist-h", "p-dist-v", "p-all", "layers", "p-r", "p-rot90", "p-edit", "p-copy", "p-paste", "p-dup", "ref-x", "ref-y", "ref-clear"]) assert.ok(page.includes(`id="${id}"`), id);

@@ -6,21 +6,153 @@
 /* Layout: one column on the system's paper. The two printed sides lead, controls sit above them,
    then the lockup construction, the before/after against v1.8's BusinessCard, and the print spec.
    Page tokens are 西顶设计系统 v1.8's own; the card itself uses the v1.8 vi-* tokens. */
-:root {
-  --paper: #EEF2F1; --surface: #FFFFFF; --ink: #000000; --muted: #4E5A58; --line: #CDD6D4;
-  --teal-text: #3D6560; --focus: #2F5B56;
-  --guide-trim: #E0457B; --guide-safe: #2F8FD8;
+/* @tokens:begin */
+/* Generated from design-system/tokens.json by tools/tokens-sync.ts: do not edit; run npm run tokens:apply. */
+/* 西顶 XIDING — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #EEF2F1;
+  --surface: #FFFFFF;
+  --ink: #000000;
+  --muted: #4E5A58;
+  --line: #CDD6D4;
+  --teal: #628F8A;
+  --teal-text: #3D6560;
+  --focus: #2F5B56;
+  --brand-teal: #628F8A;
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
+  --guide-trim: #E0457B;
+  --guide-safe: #2F8FD8;
+  --vi-teal: #559895;
+  --vi-red: #A14A49;
+  --vi-sand: #C3A585;
+  --vi-mauve: #8A7E84;
+  --vi-ivory: #F3F1E8;
+  --vi-charcoal: #404041;
+  --vi-teal-deep: #223F3E;
+  --print-crop: #9AA5A3;
+  --print-muted: #6B6B6C;
+  --print-muted-night: #A6A6A6;
+  --screen-high: #DEDEDE;
+  --screen-medium: #999999;
+  --photo-empty: #E6E4DC;
+  --photo-night: #1A1A1A;
   --shadow-card: 0 1px 2px rgba(0,0,0,.18), 0 10px 28px -10px rgba(0,0,0,.35);
-  --vi-teal: #559895; --vi-red: #A14A49; --vi-sand: #C3A585; --vi-mauve: #8A7E84; --vi-ivory: #F3F1E8; --vi-charcoal: #404041;
-  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
-  --font-serif-tc: "Noto Serif TC", "Noto Serif SC", "Songti TC", serif;
-  --font-sans: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-thumb: 0 1px 2px rgba(0,0,0,.15);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --paper: #000000; --surface: #141B1A; --ink: #FFFFFF; --muted: #A9B6B3; --line: #2C3836; --teal-text: #9CC2BC; --focus: #9CC2BC; --shadow-card: 0 0 0 1px #2C3836, 0 10px 28px -10px rgba(0,0,0,.8); color-scheme: dark; }
+:root:not([data-theme="light"]) {
+  --paper: #000000;
+  --surface: #141B1A;
+  --ink: #FFFFFF;
+  --muted: #A9B6B3;
+  --line: #2C3836;
+  --teal: #7FA9A3;
+  --teal-text: #9CC2BC;
+  --focus: #9CC2BC;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
+  color-scheme: dark;
 }
-:root[data-theme="dark"] { --paper: #000000; --surface: #141B1A; --ink: #FFFFFF; --muted: #A9B6B3; --line: #2C3836; --teal-text: #9CC2BC; --focus: #9CC2BC; --shadow-card: 0 0 0 1px #2C3836, 0 10px 28px -10px rgba(0,0,0,.8); color-scheme: dark; }
+}
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --surface: #141B1A;
+  --ink: #FFFFFF;
+  --muted: #A9B6B3;
+  --line: #2C3836;
+  --teal: #7FA9A3;
+  --teal-text: #9CC2BC;
+  --focus: #9CC2BC;
+  --ink-arts: var(--brand-teal);
+  --ink-academy: var(--ink);
+  --ink-lifestyle: var(--surface);
+  --on-ink-arts: var(--brand-white);
+  --on-ink-academy: var(--surface);
+  --on-ink-lifestyle: var(--ink);
+  color-scheme: dark;
+}
+:root {
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-72: 72px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-full: 50%;
+  --mark-width: 838.06;
+  --mark-height: 1356;
+  --mark-dot: 26.48;
+  --mark-point: 4;
+  --mark-ring: 6;
+  --mark-pair: 20.49;
+  --mark-clear: 140;
+  --card-width: 90mm;
+  --card-height: 54mm;
+  --card-bleed: 2mm;
+  --card-safe: 4mm;
+  --card-margin: 6mm;
+  --card-name: 4.8mm;
+  --card-small: 2.1mm;
+  --card-lead: 3.4mm;
+  --border-hair: 1px;
+  --border-rule: 2px;
+  --duration-control: 0.15s;
+  --duration-dot: 0.18s;
+  --duration-field: 0.35s;
+  --opacity-secondary: 0.62;
+  --opacity-label: 0.55;
+  --tool-guide: #C7409B;
+  --tool-group-blue: #2F6FDE;
+  --tool-group-orange: #D2691E;
+  --tool-group-violet: #7A4FD0;
+  --tool-ref: #16A3B8;
+  --tool-label: #1D2B2A;
+  --tool-ratio: #B8925F;
+  --tool-dg-line: #6FA9D8;
+  --tool-dg-clear: #E8799E;
+  --tool-dg-dim: #A8A69E;
+  --tool-dg-text: #C9C6BC;
+  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-sans: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-figure: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
+:root {
+  --paper-light: #EEF2F1;
+  --paper-dark: #000000;
+  --surface-light: #FFFFFF;
+  --surface-dark: #141B1A;
+  --ink-light: #000000;
+  --ink-dark: #FFFFFF;
+  --muted-light: #4E5A58;
+  --muted-dark: #A9B6B3;
+  --line-light: #CDD6D4;
+  --line-dark: #2C3836;
+  --teal-light: #628F8A;
+  --teal-dark: #7FA9A3;
+  --teal-text-light: #3D6560;
+  --teal-text-dark: #9CC2BC;
+  --focus-light: #2F5B56;
+  --focus-dark: #9CC2BC;
+}
+/* @tokens:end */
+:root {
+  --font-serif-tc: "Noto Serif TC", "Noto Serif SC", "Songti TC", serif;
+}
 
 body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -150,7 +282,7 @@ footer a { color: var(--teal-text); }
 @media (max-width: 720px) { .alts, .bench { grid-template-columns: minmax(0, 1fr); } }
 /* in-place text editing: an input laid over the line of type */
 .side > div { position: relative; }
-.text-edit { position: absolute; z-index: 3; padding: 2px 4px; border: 1.5px solid #2F8FD8; border-radius: 3px; background: rgba(64, 64, 65, .96); outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.text-edit { position: absolute; z-index: 3; padding: 2px 4px; border: 1.5px solid var(--guide-safe); border-radius: 3px; background: color-mix(in srgb, var(--vi-charcoal) 96%, transparent); outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
 /* history panel and export */
 .aux-col { display: grid; gap: 12px; min-width: 0; }
 .undo-panel { border: 1px solid var(--line); border-radius: 4px; background: var(--paper); padding: 8px; min-width: 0; }
@@ -159,7 +291,7 @@ footer a { color: var(--teal-text); }
 .hstep button { display: flex; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.3 var(--font-sans); padding: 6px 8px; border-radius: 3px; cursor: pointer; text-align: left; }
 .hstep button:hover { background: var(--surface); }
 .hstep small { color: var(--muted); font-variant-numeric: tabular-nums; }
-.hstep.is-now button { background: color-mix(in srgb, #2F8FD8 18%, transparent); font-weight: 600; }
+.hstep.is-now button { background: color-mix(in srgb, var(--guide-safe) 18%, transparent); font-weight: 600; }
 .hstep.is-future button { color: var(--muted); }
 .xport { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
 .xport__note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; }
@@ -171,7 +303,7 @@ footer a { color: var(--teal-text); }
 .layers__side { margin: 2px 4px 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
 .layers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .layer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; align-items: center; border-radius: 3px; }
-.layer.is-on { background: color-mix(in srgb, #2F8FD8 16%, transparent); }
+.layer.is-on { background: color-mix(in srgb, var(--guide-safe) 16%, transparent); }
 .layer.is-hidden .layer__name { color: var(--muted); text-decoration: line-through; }
 .layer__name { text-align: left; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.3 var(--font-sans); padding: 7px 8px; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
 .layer__name em { font-style: normal; font-size: 11px; color: var(--teal-text); margin-left: 4px; }
@@ -241,7 +373,7 @@ footer a { color: var(--teal-text); }
 .ver { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); min-width: 0; }
 .ver svg { display: block; width: 100%; height: auto; }
 .ver__thumbs { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr); gap: 8px; align-items: start; }
-.ver__thumbs svg[data-vport] { box-shadow: 0 1px 3px rgba(0,0,0,.18); background: #fff; }
+.ver__thumbs svg[data-vport] { box-shadow: 0 1px 3px rgba(0,0,0,.18); background: var(--brand-white); }
 .ver__pending { color: var(--teal-text); font-weight: 600; }
 .ver__log { font-size: 12.5px; }
 .ver__log summary { cursor: pointer; color: var(--muted); }
@@ -256,16 +388,16 @@ footer a { color: var(--teal-text); }
 .side svg { color: var(--ink); }
 @media (max-width: 720px) { .adjust__grid { grid-template-columns: minmax(0, 1fr); } }
 /* v2: one card on vi-charcoal. Panels that show the card's inks carry their own fixed charcoal ground. */
-.ink-panel { background: #404041; color: #F3F1E8; border-radius: 4px; }
+.ink-panel { background: var(--vi-charcoal); color: var(--vi-ivory); border-radius: 4px; }
 .diagram.ink-panel { border: 0; }
-.dg-line { stroke: #6FA9D8; }
-.dg-clear { stroke: #E8799E; }
-.dg-dim { stroke: #A8A69E; }
-.dg-txt { fill: #C9C6BC; }
-.dg-txt.k { fill: #F3F1E8; }
+.dg-line { stroke: var(--tool-dg-line); }
+.dg-clear { stroke: var(--tool-dg-clear); }
+.dg-dim { stroke: var(--tool-dg-dim); }
+.dg-txt { fill: var(--tool-dg-text); }
+.dg-txt.k { fill: var(--vi-ivory); }
 .size.ink-panel { border: 0; }
-.size.ink-panel span { color: #C9C6BC; }
-.size.ink-panel b { color: #F3F1E8; }
+.size.ink-panel span { color: var(--tool-dg-text); }
+.size.ink-panel b { color: var(--vi-ivory); }
 /* portrait card */
 /* the portrait canvas takes the whole row, as large as the window's height allows, so it can be edited fully */
 .pt-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 24px; align-items: start; }
@@ -328,7 +460,7 @@ footer a { color: var(--teal-text); }
 .pt-dirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .pt-focus .pt-dirs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pt-dir { display: grid; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; text-align: left; font: inherit; min-width: 0; }
-.pt-dir svg { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(0,0,0,.18); background: #fff; }
+.pt-dir svg { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(0,0,0,.18); background: var(--brand-white); }
 .pt-dir b { font-size: 12px; font-weight: 600; text-align: center; }
 .pt-dir small { font-size: 11.5px; color: var(--muted); }
 .pt-dir.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -506,7 +638,7 @@ body.pt-focus-on { overflow: hidden; }
           <p class="pt-links"><button type="button" class="pt-link" id="pt-auto" title="Fit layout and type to the structure">自适应</button><button type="button" class="pt-link" id="pt-show-all" aria-expanded="false" aria-controls="pt-combos" title="Every layout with every layer-1 treatment">全部组合</button></p>
         </div>
         <div class="pt-panel-tab" data-pt-tab="structure" role="tabpanel" hidden>
-          <div class="pt-field"><span class="pt-lbl">色调</span><div class="seg" role="radiogroup" aria-label="Theme"><label title="Standard"><input type="radio" name="ptTheme" value="0" checked><span>标准</span></label><label title="The whole card #000, everything on it white"><input type="radio" name="ptTheme" value="1"><span>纯黑</span></label><label title="The whole card vi-charcoal, everything on it white"><input type="radio" name="ptTheme" value="2"><span>墨</span></label><label title="Black for screens: text at 87 % and 60 % white"><input type="radio" name="ptTheme" value="3"><span>屏显</span></label></div></div>
+          <div class="pt-field"><span class="pt-lbl">色调</span><div class="seg" role="radiogroup" aria-label="Theme"><label title="Standard"><input type="radio" name="ptTheme" value="0" checked><span>标准</span></label><label title="The whole card {{token:brand-black}}, everything on it white"><input type="radio" name="ptTheme" value="1"><span>纯黑</span></label><label title="The whole card vi-charcoal, everything on it white"><input type="radio" name="ptTheme" value="2"><span>墨</span></label><label title="Black for screens: text at 87 % and 60 % white"><input type="radio" name="ptTheme" value="3"><span>屏显</span></label></div></div>
           <div class="pt-field"><span class="pt-lbl">比例</span><div class="seg" role="radiogroup" aria-label="Proportion system"><label><input type="radio" name="ptRatio" value="0" checked><span>黄金</span></label><label><input type="radio" name="ptRatio" value="1"><span>白银</span></label><label><input type="radio" name="ptRatio" value="2"><span>2:3</span></label><label><input type="radio" name="ptRatio" value="3"><span>三分</span></label></div></div>
           <div class="pt-sugg-row"><div id="pt-suggest"></div><span class="pt-presets" id="pt-apply"><button type="button" class="pt-link" data-apply="all" title="Apply the suggestion">应用</button></span></div>
           <div class="pt-field"><span class="pt-lbl">照片</span><div class="seg" role="radiogroup" aria-label="Photos in layer 2"><label><input type="radio" name="ptPhotos" value="1" checked><span>一张</span></label><label><input type="radio" name="ptPhotos" value="2"><span>两张</span></label></div></div>
@@ -766,12 +898,12 @@ body.pt-focus-on { overflow: hidden; }
       <div><dt>字 Type</dt><dd>Name: Noto Serif SC SemiBold, 6 mm, 0.1 em</dd><dd>西顶文化: Noto Serif SC SemiBold, 3 mm, 0.2 em</dd><dd>Other lines: Instrument Sans, 2.2 mm on 3.5 mm</dd><dd>Brand line, back: Noto Serif SC SemiBold, 2.8 mm, 0.3 em</dd></div>
       <div><dt>标志 Logo</dt><dd>Back: whole dot mark 16 mm high, dots 0.63 mm</dd><dd>Front: the whole mark as rings, stroke 0.18 mm or more</dd><dd>H: field 36 mm, mark 21 mm, 西頂廣仁宮 26 mm; 西顶文化 2.6 mm, top right</dd><dd>G: mark 42 mm · I: 11 mm</dd><dd>西頂廣仁宮 26 to 30 mm wide, 西顶文化 2.6 mm under it</dd></div>
       <div><dt>颜色 Colour</dt>
-        <dd class="sw"><i style="background:#404041"></i><code>vi-charcoal</code> #404041, ground</dd>
-        <dd class="sw"><i style="background:#F3F1E8"></i><code>vi-ivory</code> #F3F1E8, logo and type</dd>
-        <dd class="sw"><i style="background:#A14A49"></i><code>vi-red</code> #A14A49, H field; ivory on it 5.5:1</dd>
-        <dd class="sw"><i style="background:#559895"></i><code>vi-teal</code> #559895, H field; ivory on it 2.9:1</dd>
-        <dd class="sw"><i style="background:#8A7E84"></i><code>vi-mauve</code> #8A7E84, H field; ivory on it 3.4:1</dd>
-        <dd class="sw"><i style="background:#C3A585"></i><code>vi-sand</code> #C3A585, gold field or organisations; ivory on it only 1.9:1</dd></div>
+        <dd class="sw"><i style="background:var(--vi-charcoal)"></i><code>vi-charcoal</code> {{token:vi-charcoal}}, ground</dd>
+        <dd class="sw"><i style="background:var(--vi-ivory)"></i><code>vi-ivory</code> {{token:vi-ivory}}, logo and type</dd>
+        <dd class="sw"><i style="background:var(--vi-red)"></i><code>vi-red</code> {{token:vi-red}}, H field; ivory on it 5.5:1</dd>
+        <dd class="sw"><i style="background:var(--vi-teal)"></i><code>vi-teal</code> {{token:vi-teal}}, H field; ivory on it 2.9:1</dd>
+        <dd class="sw"><i style="background:var(--vi-mauve)"></i><code>vi-mauve</code> {{token:vi-mauve}}, H field; ivory on it 3.4:1</dd>
+        <dd class="sw"><i style="background:var(--vi-sand)"></i><code>vi-sand</code> {{token:vi-sand}}, gold field or organisations; ivory on it only 1.9:1</dd></div>
       <div><dt>印前 Pre-press</dt><dd>Convert all text to outlines</dd><dd>On ivory stock, charcoal is the one printed ink; logo and type knock out to the paper</dd><dd>No tints: every element is one solid ink</dd></div>
     </dl>
     <ul class="open">

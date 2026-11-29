@@ -4,7 +4,7 @@
 
 The identity is three inks and a field of dots: temple teal, black, white, and a mark of 40 circles. The three inks stand for the three brands.
 
-Read **西顶是什么** for the full introduction and the names, and **文案 · Voice** before writing a word for 西顶.
+Read **西顶是什么** for the full introduction and the names, **标识规范 · Logo standard** before placing the logo, and **文案 · Voice** before writing a word for 西顶.
 
 ## Voice
 
@@ -15,7 +15,7 @@ Read **西顶是什么** for the full introduction and the names, and **文案 �
 - Cut slogan endings such as 「今天还开课」. A sentence stops on its fact.
 - Headlines state a fact or an act, in one or two lines, broken at a comma. A last line holds three characters or more.
 - Sentences end with a full stop. The system uses no exclamation marks and no emoji.
-- The name is 西顶 in Chinese and Xiding in English text: one word, capital X. The Latin line of a lockup is set in capitals: XIDING, XIDING ARTS, XIDING INSIGHTS, XIDING LIFESTYLE. The site is 西顶庙.
+- The name is 西顶 in Chinese and Xiding in English text: one word, capital X. In Latin capitals the names are XIDING, XIDING ARTS, XIDING INSIGHTS, XIDING LIFESTYLE. The site is 西顶庙.
 - 西顶文化 is Xiding, 西顶艺术 is Xiding Arts, 西顶新知 is Xiding Insights and 西顶时光 is Xiding Lifestyle.
 - Tone: restrained, concrete, sourced (克制、具体、有出处). Business results stay in case studies; every figure carries its source.
 - Interface text is plain sentence case, verb first: "Download SVG", "Show construction lines", "Leave empty to hide".
@@ -40,8 +40,8 @@ Read **西顶是什么** for the full introduction and the names, and **文案 �
 
 ## Type
 
-- Songti for what is said aloud, sans for what is read. `--font-serif` is Noto Serif SC (500, 600, 700); `--font-sans` is Instrument Sans (400, 500, 600). Both are hosted on Google Fonts: load them with a stylesheet link, and convert lockups to outlines before print.
-- 西顶 is set in `wordmark-zh`; XIDING in `wordmark-latin`, capitals tracked 0.42em. Sub-brand names are `brand-row`, tracked 0.28em.
+- Songti for what is said aloud, sans for what is read. `--font-serif` is Noto Serif SC (500, 600, 700); `--font-sans` is Instrument Sans (400, 500, 600). Both are hosted on Google Fonts: load them with a stylesheet link, and convert type to outlines before print.
+- Names on one line joined by the pair dot are `brand-row`, tracked 0.28em.
 - One idea per screen: large type and shapes first, few notes, generous empty space.
 - One `hero` or `display` line per view. Section headings are `title`. Running text is `body`; the line under a title is `lede` in `muted`.
 - Labels are `label`, buttons `ui`, hints and captions `caption` in `muted`, SVG and point data `code`.
@@ -50,11 +50,12 @@ Read **西顶是什么** for the full introduction and the names, and **文案 �
 
 ## The mark
 
-- Use the files in Logos, or `Xiding.mark()`. The point data is in `assets/Logos/xiding-mark-points-extracted.json`; draw from it and leave the mark as it is.
+标识规范 · Logo standard (`logo.md`) is the rule for every use of the logo, with numbered rules (L1 to L8) and a checklist for agents. In short:
+
+- Use the files in Logos, or `Xiding.mark()`. The one source is `logo.json`, edited only in 西顶点阵 (`src/dots/`) and applied with `npm run logo:apply` (`logo.md` L1.6); leave the mark as it is.
 - `dot` is the logo. `ring` and `point` are for large, quiet uses: a pattern, a watermark, a cover.
 - Keep `mark-clear` free on every side. Smallest size: 9.5 mm tall in print, 24px on screen.
-- Lockups: mark alone, stacked, or wide. A sub-brand is named on the brand row of the master lockup, under the one mark.
-- Line type up with the dots. In the wide lockup 西顶 spans dot rows B to E, the Latin line rests on row G and the brand row on row H.
+- The mark has no lockup (removed by the owner on 2026-11-28): 西顶, XIDING and the brand names are never set beside it as one unit.
 - Names or facts on one line are joined by the pair dot (two overlapping dots).
 
 ## 自在 · The art layer
@@ -99,10 +100,10 @@ Covers, heroes and the first screen of every page are composed like a hanging sc
 
 ## Using the files
 
-- `components/bundle.js` is one classic script that sets `window.Xiding`. It needs no framework. `Xiding.mark()`, `Xiding.subBrand()`, `Xiding.brandRow()` and `Xiding.card()` return strings of SVG or HTML: set them as `innerHTML` or save them as files. Types are in `components/index.d.ts`; the TypeScript source is `components/src/xiding.ts`.
+- `components/bundle.js` is one classic script that sets `window.Xiding`. It needs no framework. `Xiding.mark()`, `Xiding.brandRow()` and `Xiding.card()` return strings of SVG or HTML: set them as `innerHTML` or save them as files. Types are in `components/index.d.ts`; the TypeScript source is `components/src/xiding.ts`.
 - `components/bundle.css` holds the `xd-` classes for the controls, the brand row and the hero. It reads the token variables, so load the tokens first.
 - `Xiding.kit()` lists every generated asset as a drawing; `Xiding.toSVG(art)` and `Xiding.toPNG(art)` turn one into a file. The AssetKit page draws the whole kit live and saves files from it. `components/src/build-assets.ts` writes the same kit to disk for outlining.
-- Assets holds the files: Logos (the mark, avatars, PNG), Wordmarks (names), Pillars (the three brands as pillars, and their plates), Intro (the architecture and four-step diagrams), Cards (the card front) and Reference (`links.json`).
+- Assets holds the files: Logos (the mark, avatars, PNG), Temple (西頂廣仁宮's lockup and symbol without the VI's square: the logo has one background), Pillars (the three brands as pillars, and their plates), Intro (the architecture and four-step diagrams) and Reference (`links.json`).
 - 参考 · References keeps Xiding's links, the benchmarks, the sources for the facts and the system's own measured figures.
 - Each component's README says what you provide and when to use it.
 
@@ -114,10 +115,10 @@ These were added to the mark studio's inventory so XIDING INSIGHTS material can 
 - Retired on 2026-11-19 by the owner: the six H5 screens (首页, 会员, 预约空间, 学院, 展览, 全年日历), FieldBlock, the `h5-*` tokens and every part only they used (the brand band, lists, calls to act, tab bar, membership card, detail rows, pickers, calendar, stones, loose list, poem, held card).
 - VideoCover, Subtitle, Slide, DoorPlate and SceneMenu: the layouts the IP document lists as still to be specified, drawn with the existing inks and type.
 - The brand inks: one identifying colour per brand and a neutral base; this system assigns the three existing inks and uses `paper` as the base (until 2026-11-19 they were the three pillar inks).
-- The stacked sub-brand lockup and the fitted "XIDING INSIGHTS" Latin line in SubBrand.
+- Retired on 2026-11-28 by the owner: every lockup (stacked, wide and the brand lockups of SubBrand), the typed 西顶 wordmarks and name rows (Wordmarks), the card front's brand row and the Cards file, and the Lockup, LockupMotion and SubBrand components. The mark stands alone.
 - Button hover in `teal-text`, so the label holds 4.5:1.
 - v1.8: the source VI of 西頂廣仁宮 (`brand/xiding-guangren-vi/`, 品牌形象-5): its six swatches as `vi-*` tokens, its 13 logo files as the VI asset group, and its nameplate as TempleSign. The brand teal is an open decision (see 尚未统一 · Open decisions).
-- v1.7: the page kit the five live Xiding pages share (Ink, LockupMotion, Photo, Whisper, Export, Go, Lang, Ecosystem; FieldBlock was retired with the H5 screens), Cormorant Garamond figures (`--font-figure`), CJK sans fallbacks, and font swaps for `<html lang="en">` and `lang="zh-Hant"`. `.xd-field` is the form Field's alone.
+- v1.7: the page kit the five live Xiding pages share (Ink, Photo, Whisper, Export, Go, Lang, Ecosystem; FieldBlock was retired with the H5 screens), Cormorant Garamond figures (`--font-figure`), CJK sans fallbacks, and font swaps for `<html lang="en">` and `lang="zh-Hant"`. `.xd-field` is the form Field's alone.
 - 2026-11-18: the mark stays whole. The drifting, scattered dots of v1.6 are retired from every composition (Cover, Hero, the showcase); `scatter()` keeps its options for compatibility, and every composition calls it with `spread: 0`.
 - The art layer (v1.6): vertical type, `Xiding.scatter()` with `hold`, `avoid` and breathing, and the Cover and Hero recomposed on it.
 - The expressive mobile layer (v1.5): `brand-black` on `brand-teal` for dots and buttons, round brand dots, and `Xiding.assemble()`. No hue was added. Its mobile screens were retired on 2026-11-19.

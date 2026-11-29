@@ -1,16 +1,104 @@
 /* 西顶 XIDING bundle — window.Xiding. Built from components/src/xiding.ts with tsc; no framework, no network. */
 "use strict";
+const TOKENS = {
+    "paper": "#EEF2F1",
+    "paper@dark": "#000000",
+    "surface": "#FFFFFF",
+    "surface@dark": "#141B1A",
+    "ink": "#000000",
+    "ink@dark": "#FFFFFF",
+    "muted": "#4E5A58",
+    "muted@dark": "#A9B6B3",
+    "line": "#CDD6D4",
+    "line@dark": "#2C3836",
+    "teal": "#628F8A",
+    "teal@dark": "#7FA9A3",
+    "teal-text": "#3D6560",
+    "teal-text@dark": "#9CC2BC",
+    "focus": "#2F5B56",
+    "focus@dark": "#9CC2BC",
+    "brand-teal": "#628F8A",
+    "brand-black": "#000000",
+    "brand-white": "#FFFFFF",
+    "ink-arts": "#628F8A",
+    "ink-academy": "#000000",
+    "ink-lifestyle": "#FFFFFF",
+    "on-ink-arts": "#FFFFFF",
+    "on-ink-academy": "#FFFFFF",
+    "on-ink-lifestyle": "#000000",
+    "guide-trim": "#E0457B",
+    "guide-safe": "#2F8FD8",
+    "vi-teal": "#559895",
+    "vi-red": "#A14A49",
+    "vi-sand": "#C3A585",
+    "vi-mauve": "#8A7E84",
+    "vi-ivory": "#F3F1E8",
+    "vi-charcoal": "#404041",
+    "vi-teal-deep": "#223F3E",
+    "print-crop": "#9AA5A3",
+    "print-muted": "#6B6B6C",
+    "print-muted-night": "#A6A6A6",
+    "screen-high": "#DEDEDE",
+    "screen-medium": "#999999",
+    "photo-empty": "#E6E4DC",
+    "photo-night": "#1A1A1A",
+    "tool-guide": "#C7409B",
+    "tool-group-blue": "#2F6FDE",
+    "tool-group-orange": "#D2691E",
+    "tool-group-violet": "#7A4FD0",
+    "tool-ref": "#16A3B8",
+    "tool-label": "#1D2B2A",
+    "tool-ratio": "#B8925F",
+    "tool-dg-line": "#6FA9D8",
+    "tool-dg-clear": "#E8799E",
+    "tool-dg-dim": "#A8A69E",
+    "tool-dg-text": "#C9C6BC",
+};
 (function (root) {
-    const R = 26;
-    const ROWS = "ABCDEFGH";
+    const LOGO = [
+        { id: "A1", x: 341.38, y: 62.48, r: 26.48, half: 0 },
+        { id: "A2", x: 507.33, y: 62.48, r: 26.48, half: 0 },
+        { id: "A3", x: 692.67, y: 62.48, r: 26.48, half: 0 },
+        { id: "A4", x: 858.62, y: 62.48, r: 26.48, half: 0 },
+        { id: "B1", x: 341.38, y: 315.72, r: 26.48, half: 0 },
+        { id: "B2", x: 507.33, y: 315.72, r: 26.48, half: 0 },
+        { id: "B3", x: 692.67, y: 315.72, r: 26.48, half: 0 },
+        { id: "B4", x: 858.62, y: 315.72, r: 26.48, half: 0 },
+        { id: "C1", x: 207.45, y: 458.04, r: 26.48, half: 0 },
+        { id: "C2", x: 507.33, y: 458.04, r: 26.48, half: 20.49 },
+        { id: "C3", x: 692.67, y: 458.04, r: 26.48, half: 20.49 },
+        { id: "C4", x: 992.55, y: 458.04, r: 26.48, half: 0 },
+        { id: "D1", x: 207.45, y: 625.08, r: 26.48, half: 0 },
+        { id: "D2", x: 507.33, y: 625.08, r: 26.48, half: 20.49 },
+        { id: "D3", x: 692.67, y: 625.08, r: 26.48, half: 20.49 },
+        { id: "D4", x: 992.55, y: 625.08, r: 26.48, half: 0 },
+        { id: "E1", x: 207.45, y: 802.92, r: 26.48, half: 0 },
+        { id: "E2", x: 507.33, y: 802.92, r: 26.48, half: 20.49 },
+        { id: "E3", x: 692.67, y: 802.92, r: 26.48, half: 20.49 },
+        { id: "E4", x: 992.55, y: 802.92, r: 26.48, half: 0 },
+        { id: "F1", x: 207.45, y: 969.96, r: 26.48, half: 0 },
+        { id: "F2", x: 507.33, y: 969.96, r: 26.48, half: 20.49 },
+        { id: "F3", x: 692.67, y: 969.96, r: 26.48, half: 20.49 },
+        { id: "F4", x: 992.55, y: 969.96, r: 26.48, half: 0 },
+        { id: "G1", x: 341.38, y: 1112.28, r: 26.48, half: 0 },
+        { id: "G2", x: 507.33, y: 1112.28, r: 26.48, half: 0 },
+        { id: "G3", x: 692.67, y: 1112.28, r: 26.48, half: 0 },
+        { id: "G4", x: 858.62, y: 1112.28, r: 26.48, half: 0 },
+        { id: "H1", x: 341.38, y: 1365.52, r: 26.48, half: 0 },
+        { id: "H2", x: 507.33, y: 1365.52, r: 26.48, half: 0 },
+        { id: "H3", x: 692.67, y: 1365.52, r: 26.48, half: 0 },
+        { id: "H4", x: 858.62, y: 1365.52, r: 26.48, half: 0 },
+    ];
+    const R = 26.48;
+    const BOUNDS = { left: 180.97, right: 1019.03, top: 36, bottom: 1392 };
     const CENTER = { x: 600, y: 714 };
-    const BOUNDS = { left: 178, right: 1022, top: 36, bottom: 1392 };
     const PAD = 140;
+    const ROWS = "ABCDEFGH";
     const COLORWAYS = {
-        teal: { name: "Temple teal", bg: "#628F8A", fg: "#FFFFFF" },
-        ink: { name: "Black on white", bg: "#FFFFFF", fg: "#000000" },
-        night: { name: "White on black", bg: "#000000", fg: "#FFFFFF" },
-        tealInk: { name: "Teal on white", bg: "#FFFFFF", fg: "#628F8A" },
+        teal: { name: "Temple teal", bg: TOKENS["brand-teal"], fg: TOKENS["brand-white"] },
+        ink: { name: "Black on white", bg: TOKENS["brand-white"], fg: TOKENS["brand-black"] },
+        night: { name: "White on black", bg: TOKENS["brand-black"], fg: TOKENS["brand-white"] },
+        tealInk: { name: "Teal on white", bg: TOKENS["brand-white"], fg: TOKENS["brand-teal"] },
     };
     const STYLE_NAMES = { dot: "Dot", ring: "Circle", point: "Point" };
     const PRESETS = [
@@ -21,33 +109,17 @@
     const SANS = "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif";
     const familyOf = (f) => (f === "serif" ? SERIF : SANS);
     const fam = (f) => familyOf(f).replace(/'/g, "&apos;");
-    const outerX = (third) => [[339.5, 0], [503.5, 0], [third, 0], [861, 0]];
-    const midX = [[204.5, 0], [492.5, 20], [705, 20.5], [996, 0]];
-    const EXTRACTED = [
-        { y: 61.5, xs: outerX(695) }, { y: 317.5, xs: outerX(695) },
-        { y: 427.5, xs: midX }, { y: 594, xs: midX }, { y: 772, xs: midX }, { y: 940, xs: midX },
-        { y: 1115.5, xs: outerX(694.5) }, { y: 1365.5, xs: outerX(695) },
-    ];
-    const tOuter = [[339, 0], [504, 0], [696, 0], [861, 0]];
-    const tMid = [[204, 0], [494, 20], [706, 20], [996, 0]];
-    const TRUED = [
-        { y: 62, xs: tOuter }, { y: 318, xs: tOuter },
-        { y: 428, xs: tMid }, { y: 594, xs: tMid }, { y: 772, xs: tMid }, { y: 940, xs: tMid },
-        { y: 1116, xs: tOuter }, { y: 1366, xs: tOuter },
-    ];
-    function marksFor(g) {
-        const out = [];
-        (g === "trued" ? TRUED : EXTRACTED).forEach((r, ri) => r.xs.forEach(([x, half], ci) => out.push({ id: ROWS[ri] + (ci + 1), row: ri, col: ci, x, y: r.y, half })));
-        return out;
+    function marksFor() {
+        return LOGO.map((m) => ({ id: m.id, row: ROWS.indexOf(m.id[0]), col: Number(m.id.slice(1)) - 1, x: m.x, y: m.y, r: m.r, half: m.half }));
     }
     function circlesFor(ms) {
         const out = [];
         ms.forEach((m) => {
             if (m.half) {
-                out.push({ mark: m, cx: m.x - m.half, cy: m.y }, { mark: m, cx: m.x + m.half, cy: m.y });
+                out.push({ mark: m, cx: m.x - m.half, cy: m.y, r: m.r }, { mark: m, cx: m.x + m.half, cy: m.y, r: m.r });
             }
             else {
-                out.push({ mark: m, cx: m.x, cy: m.y });
+                out.push({ mark: m, cx: m.x, cy: m.y, r: m.r });
             }
         });
         return out;
@@ -57,41 +129,22 @@
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     function stateOf(o) {
         return {
-            colorway: o.colorway || "teal", style: o.style || "dot", lockup: o.lockup || "mark",
-            geometry: o.geometry || "extracted", size: o.size == null ? 1 : o.size, ring: o.ring == null ? 6 : o.ring,
+            colorway: o.colorway || "teal", style: o.style || "dot",
+            size: o.size == null ? 1 : o.size, ring: o.ring == null ? 6 : o.ring,
             transparent: !!o.transparent,
         };
     }
-    const radius = (s) => (s.style === "point" ? 4 * s.size : R * s.size);
+    const radius = (s, c) => (s.style === "point" ? 4 * s.size : c.r * s.size);
     function circleMarkup(s, c, fg) {
-        const r = radius(s);
+        const r = radius(s, c);
         if (s.style === "ring") {
             const rr = Math.max(0.5, r - s.ring / 2);
             return `<circle cx="${fmt(c.cx)}" cy="${fmt(c.cy)}" r="${fmt(rr)}" fill="none" stroke="${fg}" stroke-width="${fmt(s.ring)}"/>`;
         }
         return `<circle cx="${fmt(c.cx)}" cy="${fmt(c.cy)}" r="${fmt(r)}" fill="${fg}"/>`;
     }
-    function frame(s) {
+    function frame(_s) {
         const L = BOUNDS.left, Rt = BOUNDS.right, T = BOUNDS.top, B = BOUNDS.bottom, pad = PAD;
-        if (s.lockup === "stacked") {
-            return {
-                x: L - pad, y: T - pad, w: Rt - L + 2 * pad, h: B + 520 + pad - (T - pad),
-                texts: [
-                    { text: "西顶", x: 600, y: B + 340, size: 280, anchor: "middle", family: "serif", weight: 700, spacing: 0.06 },
-                    { text: "XIDING", x: 600, y: B + 505, size: 84, anchor: "middle", family: "sans", weight: 500, spacing: 0.42 },
-                ],
-            };
-        }
-        if (s.lockup === "horizontal") {
-            const tx = Rt + 170;
-            return {
-                x: L - pad, y: T - pad, w: tx + 880 + pad - (L - pad), h: B - T + 2 * pad,
-                texts: [
-                    { text: "西顶", x: tx, y: 800, size: 430, anchor: "start", family: "serif", weight: 700, spacing: 0.04 },
-                    { text: "XIDING", x: tx + 12, y: 1010, size: 100, anchor: "start", family: "sans", weight: 500, spacing: 0.42 },
-                ],
-            };
-        }
         return { x: L - pad, y: T - pad, w: Rt - L + 2 * pad, h: B - T + 2 * pad, texts: [] };
     }
     function textMarkup(t, fg) {
@@ -103,7 +156,7 @@
         const cw = COLORWAYS[s.colorway];
         const fg = o.ink || cw.fg;
         const ground = o.ground || cw.bg;
-        const cs = circlesFor(marksFor(s.geometry));
+        const cs = circlesFor(marksFor());
         const bg = s.transparent || ground === "none" ? "" : `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="${ground}"/>`;
         const dims = o.sized ? ` width="${f.w}" height="${f.h}"` : "";
         const label = esc(o.title || "Xiding mark");
@@ -112,74 +165,6 @@
     function mark(o = {}) {
         const s = stateOf(o);
         return svgOf(s, frame(s), o, "");
-    }
-    function pairCircles(cx, cy, size, fill) {
-        const r = size * 0.19, d = r * 1.54;
-        return `<circle cx="${fmt(cx - d / 2)}" cy="${fmt(cy)}" r="${fmt(r)}" fill="${fill}"/><circle cx="${fmt(cx + d / 2)}" cy="${fmt(cy)}" r="${fmt(r)}" fill="${fill}"/>`;
-    }
-    const cjkW = (text, size, spacing) => {
-        const n = Array.from(text).length;
-        return n * size + Math.max(0, n - 1) * spacing * size;
-    };
-    function brandRowSVG(parts, x, y, size, anchor, fill) {
-        const spacing = 0.28, gap = size * 1.5;
-        const widths = parts.map((p) => cjkW(p, size, spacing));
-        const total = widths.reduce((a, b) => a + b, 0) + gap * 2 * Math.max(0, parts.length - 1);
-        let cx = anchor === "middle" ? x - total / 2 : x;
-        let out = "";
-        parts.forEach((p, i) => {
-            out += `<text x="${fmt(cx)}" y="${fmt(y)}" font-family="${fam("serif")}" font-size="${fmt(size)}" font-weight="600" letter-spacing="${spacing}em" text-anchor="start" fill="${fill}">${esc(p)}</text>\n`;
-            cx += widths[i];
-            if (i < parts.length - 1) {
-                out += pairCircles(cx + gap, y - size * 0.34, size, fill) + "\n";
-                cx += gap * 2;
-            }
-        });
-        return out;
-    }
-    function subBrandLayout(o = {}) {
-        const layout = o.layout || "wide";
-        const latin = o.latin || "XIDING";
-        const brands = o.brands || [];
-        const s = stateOf(o);
-        const cw = COLORWAYS[s.colorway], fg = o.ink || cw.fg;
-        const L = BOUNDS.left, Rt = BOUNDS.right, T = BOUNDS.top, B = BOUNDS.bottom, pad = PAD;
-        const title = o.title || [latin].concat(brands).join(" ");
-        if (layout === "stacked") {
-            const zhW = cjkW("西顶", 280, 0.06);
-            const latinT = latin === "XIDING"
-                ? { text: latin, x: 600, y: B + 505, size: 84, anchor: "middle", family: "sans", weight: 500, spacing: 0.42 }
-                : { text: latin, x: 600, y: B + 480, size: 46, anchor: "middle", family: "sans", weight: 500, spacing: 0.42, fit: zhW };
-            const rowY = latinT.y + 150;
-            const f = {
-                x: L - pad, y: T - pad, w: Rt - L + 2 * pad, h: (brands.length ? rowY + 155 : latinT.y + 155) - (T - pad),
-                texts: [{ text: "西顶", x: 600, y: B + 340, size: 280, anchor: "middle", family: "serif", weight: 700, spacing: 0.06 }, latinT],
-            };
-            const row = brands.length ? { parts: brands, x: 600, y: rowY, size: 80, anchor: "middle" } : null;
-            return { s, f, row, title, fg };
-        }
-        const r = R * s.size;
-        const INK_TOP = 0.84, INK_BOTTOM = 0.06;
-        const topInk = 317.5 - r, botInk = 772 + r;
-        const size = (botInk - topInk) / (INK_TOP + INK_BOTTOM);
-        const gap = 6.5 * (1356 / 30), tx = Rt + gap;
-        const zhW = cjkW("西顶", size, 0.04);
-        const latinT = latin === "XIDING"
-            ? { text: latin, x: tx + 9, y: 1115.5 + r, size: 104, anchor: "start", family: "sans", weight: 500, spacing: 0.46 }
-            : { text: latin, x: tx + 9, y: 1115.5 + r, size: 82, anchor: "start", family: "sans", weight: 500, spacing: 0.46, fit: zhW - 18 };
-        const f = {
-            x: L - pad, y: T - pad, w: tx + zhW + pad - (L - pad), h: B - T + 2 * pad,
-            texts: [{ text: "西顶", x: tx, y: botInk - INK_BOTTOM * size, size, anchor: "start", family: "serif", weight: 700, spacing: 0.04 }, latinT],
-        };
-        const natural = brands.reduce((a, b) => a + cjkW(b, 95, 0.28), 0) + 95 * 3 * Math.max(0, brands.length - 1);
-        const rowSize = 95 * Math.min(1, (zhW - 4.5) / Math.max(1, natural));
-        const row = brands.length ? { parts: brands, x: tx + 4.5, y: 1365.5 + r, size: rowSize, anchor: "start" } : null;
-        return { s, f, row, title, fg };
-    }
-    function subBrand(o = {}) {
-        const l = subBrandLayout(o);
-        const row = l.row ? brandRowSVG(l.row.parts, l.row.x, l.row.y, l.row.size, l.row.anchor, l.fg) : "";
-        return svgOf(l.s, l.f, { ...o, title: l.title }, row);
     }
     function brandRow(parts, o = {}) {
         const style = (o.size ? `font-size:${o.size};` : "") + (o.color ? `color:${o.color};` : "");
@@ -191,13 +176,13 @@
     const SMALL = 2.1;
     const LEAD = 3.4;
     const NAME = 4.8;
-    const INK_TOP = 0.84, INK_BOTTOM = 0.06;
+    const INK_TOP = 0.84;
     const MARK_ASPECT = 844 / 1356;
-    const ACCENT_TEXT = "#3D6560";
+    const ACCENT_TEXT = TOKENS["teal-text"];
     const BACKS = {
-        paper: { bg: "#FFFFFF", fg: "#000000", mark: "#628F8A", name: "White" },
-        ink: { bg: "#000000", fg: "#FFFFFF", mark: "#FFFFFF", name: "Black" },
-        teal: { bg: "#628F8A", fg: "#FFFFFF", mark: "#FFFFFF", name: "Teal" },
+        paper: { bg: TOKENS["brand-white"], fg: TOKENS["brand-black"], mark: TOKENS["brand-teal"], name: "White" },
+        ink: { bg: TOKENS["brand-black"], fg: TOKENS["brand-white"], mark: TOKENS["brand-white"], name: "Black" },
+        teal: { bg: TOKENS["brand-teal"], fg: TOKENS["brand-white"], mark: TOKENS["brand-white"], name: "Teal" },
     };
     const ADDRESS = "北京市海淀区曙光街道西顶路西顶庙";
     const PEOPLE = [
@@ -232,9 +217,9 @@
     const cardSize = (c) => (c.orientation === "landscape" ? { w: 90, h: 54 } : { w: 54, h: 90 });
     function markPrims(c, cx, cy, height, fg) {
         const s = c.mark, k = height / 1356;
-        const r = s.style === "point" ? Math.max(0.14, 4 * k * s.size) : R * k * s.size;
-        return circlesFor(marksFor(s.geometry)).map((p) => {
-            const x = cx + (p.cx - 600) * k, y = cy + (p.cy - 714) * k;
+        return circlesFor(marksFor()).map((p) => {
+            const r = s.style === "point" ? Math.max(0.14, 4 * k * s.size) : p.r * k * s.size;
+            const x = cx + (p.cx - CENTER.x) * k, y = cy + (p.cy - CENTER.y) * k;
             if (s.style === "ring") {
                 const sw = Math.max(0.08, s.ring * k);
                 return { t: "circle", cx: x, cy: y, r: Math.max(0.05, r - sw / 2), stroke: fg, sw };
@@ -243,7 +228,7 @@
         });
     }
     function txt(text, x, y, size, o) {
-        return { t: "text", text, x, y, size, family: "sans", weight: 400, spacing: 0, anchor: "start", opacity: 1, fill: "#000000", ...o };
+        return { t: "text", text, x, y, size, family: "sans", weight: 400, spacing: 0, anchor: "start", opacity: 1, fill: TOKENS["brand-black"], ...o };
     }
     function pairDot(cx, cy, size, fill) {
         const r = size * 0.19, d = r * 1.54;
@@ -266,41 +251,10 @@
         });
         return out;
     }
-    const brandParts = (c) => c.brands.split(/[\s\u3000·,，、]+/).map((s) => s.trim()).filter(Boolean);
     function frontPrims(c) {
         const { w, h } = cardSize(c), cw = COLORWAYS[c.front];
         const ps = [{ t: "rect", x: -BLEED, y: -BLEED, w: w + 2 * BLEED, h: h + 2 * BLEED, fill: cw.bg }];
-        const land = c.orientation === "landscape", parts = brandParts(c);
-        const brandOpts = { family: "serif", weight: 600, spacing: 0.28 };
-        if (c.frontLayout === "mark") {
-            const mh = land ? 26 : 36, cy = parts.length ? (land ? 23.5 : 40) : h / 2;
-            ps.push(...markPrims(c, w / 2, cy, mh, cw.fg));
-            if (parts.length) {
-                ps.push(...pairRow(parts, w / 2, h - MARGIN - (land ? 2 : 4), 2.2, "middle", cw.fg, brandOpts));
-            }
-            return ps;
-        }
-        if (land) {
-            const mh = 30, k = mh / 1356, r = R * k * c.mark.size, cy = h / 2;
-            const row = (src) => cy + (src - 714) * k;
-            const topInk = row(317.5) - r, botInk = row(772) + r;
-            const size = (botInk - topInk) / (INK_TOP + INK_BOTTOM);
-            const wmW = textW("西顶", size, "serif", 700, 0.04), gap = 6.5, mw = mh * MARK_ASPECT;
-            const start = (w - (mw + gap + wmW)) / 2, mcx = start + mw / 2, tx = start + mw + gap;
-            ps.push(...markPrims(c, mcx, cy, mh, cw.fg));
-            ps.push(txt("西顶", tx, botInk - INK_BOTTOM * size, size, { family: "serif", weight: 700, spacing: 0.04, fill: cw.fg }));
-            ps.push(txt("XIDING", tx + 0.2, row(1115.5) + r, 2.3, { weight: 500, spacing: 0.46, fill: cw.fg }));
-            if (parts.length) {
-                ps.push(...pairRow(parts, tx + 0.1, row(1365.5) + r, 2.1, "start", cw.fg, brandOpts));
-            }
-            return ps;
-        }
-        ps.push(...markPrims(c, w / 2, 31, 30, cw.fg));
-        ps.push(txt("西顶", w / 2, 62, 9, { family: "serif", weight: 700, spacing: 0.06, anchor: "middle", fill: cw.fg }));
-        ps.push(txt("XIDING", w / 2, 67.6, 2.2, { weight: 500, spacing: 0.46, anchor: "middle", fill: cw.fg }));
-        if (parts.length) {
-            ps.push(...pairRow(parts, w / 2, h - MARGIN - 4, 2.1, "middle", cw.fg, brandOpts));
-        }
+        ps.push(...markPrims(c, w / 2, h / 2, c.orientation === "landscape" ? 26 : 36, cw.fg));
         return ps;
     }
     function wrapLine(text, size, maxW) {
@@ -429,16 +383,15 @@
         }).join("\n");
         let guides = "";
         if (opts.guides) {
-            guides = `<g fill="none" stroke="#E0457B" stroke-width="0.15"><rect x="0" y="0" width="${w}" height="${h}" stroke-dasharray="1 0.6"/><rect x="${SAFE}" y="${SAFE}" width="${w - 2 * SAFE}" height="${h - 2 * SAFE}" stroke="#2F8FD8" stroke-dasharray="0.4 0.6"/></g>`;
+            guides = `<g fill="none" stroke="${TOKENS["guide-trim"]}" stroke-width="0.15"><rect x="0" y="0" width="${w}" height="${h}" stroke-dasharray="1 0.6"/><rect x="${SAFE}" y="${SAFE}" width="${w - 2 * SAFE}" height="${h - 2 * SAFE}" stroke="${TOKENS["guide-safe"]}" stroke-dasharray="0.4 0.6"/></g>`;
         }
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${size} role="img" aria-label="${esc(opts.label)}">\n${body}\n${guides}</svg>\n`;
     }
     function card(o = {}) {
         const c = {
             front: o.front || "teal", back: o.back || "paper", orientation: o.orientation || "landscape",
-            frontLayout: o.frontLayout || "mark", backLayout: o.backLayout || "left",
-            brands: o.brands == null ? "西顶艺术　西顶新知　西顶时光" : o.brands,
-            mark: stateOf({ style: o.style, geometry: o.geometry, size: o.size, ring: o.ring }),
+            backLayout: o.backLayout || "left",
+            mark: stateOf({ style: o.style, size: o.size, ring: o.ring }),
         };
         const person = { ...PEOPLE[0], ...(o.person || {}) };
         const side = o.side || "front";
@@ -463,31 +416,14 @@
         { brand: "西顶新知", id: "academy", scenes: ["咨询", "培训", "落地陪跑对接"], use: "解决问题" },
         { brand: "西顶时光", id: "lifestyle", scenes: ["生日", "下午茶", "私宴"], use: "经营关系" },
     ];
-    function rowPrims(parts, x, y, size, anchor, fill) {
-        const spacing = 0.28, gap = size * 1.5;
-        const widths = parts.map((p) => cjkW(p, size, spacing));
-        const total = widths.reduce((a, b) => a + b, 0) + gap * 2 * Math.max(0, parts.length - 1);
-        let cx = anchor === "middle" ? x - total / 2 : x;
-        const out = [];
-        parts.forEach((p, i) => {
-            out.push({ t: "text", text: p, x: cx, y, size, family: "serif", weight: 600, spacing, anchor: "start", fill });
-            cx += widths[i];
-            if (i < parts.length - 1) {
-                const r = size * 0.19, d = r * 1.54, px = cx + gap, py = y - size * 0.34;
-                out.push({ t: "circle", cx: px - d / 2, cy: py, r, fill }, { t: "circle", cx: px + d / 2, cy: py, r, fill });
-                cx += gap * 2;
-            }
-        });
-        return out;
-    }
     function frameArt(name, label, group, s, f, o, extra) {
         const cw = COLORWAYS[s.colorway], fg = o.ink || cw.fg, ground = o.ground || cw.bg;
         const prims = [];
         if (!(s.transparent || ground === "none")) {
             prims.push({ t: "rect", x: f.x, y: f.y, w: f.w, h: f.h, fill: ground });
         }
-        const r = radius(s);
-        circlesFor(marksFor(s.geometry)).forEach((c) => {
+        circlesFor(marksFor()).forEach((c) => {
+            const r = radius(s, c);
             if (s.style === "ring") {
                 prims.push({ t: "circle", cx: c.cx, cy: c.cy, r: Math.max(0.5, r - s.ring / 2), stroke: fg, sw: s.ring });
             }
@@ -501,24 +437,13 @@
     }
     function artMark(o = {}) {
         const s = stateOf(o), cw = COLORWAYS[s.colorway];
-        const lock = s.lockup === "mark" ? "mark" : s.lockup === "stacked" ? "lockup-stacked" : "lockup-wide";
-        const what = s.lockup === "mark" ? "Mark" : s.lockup === "stacked" ? "Stacked lockup" : "Wide lockup";
-        return frameArt(`xiding-${lock}-${s.colorway}-${s.style}`, `${what}, ${cw.name.toLowerCase()}`, s.lockup === "mark" ? "Marks" : "Lockups", s, frame(s), o, []);
-    }
-    function artSubBrand(o = {}, slug = "subbrand") {
-        const l = subBrandLayout(o), cw = COLORWAYS[l.s.colorway];
-        const extra = l.row ? rowPrims(l.row.parts, l.row.x, l.row.y, l.row.size, l.row.anchor, l.fg) : [];
-        const who = slug === "academy" ? "Insights" : slug === "arts" ? "Arts" : slug === "shiguang" ? "Lifestyle" : slug === "all" ? "The three brands" : (o.brands || []).join(" ");
-        const a = frameArt(`xiding-${slug}-${o.layout || "wide"}-${l.s.colorway}`, `${who}, ${o.layout === "stacked" ? "stacked" : "wide"}, ${cw.name.toLowerCase()}`, "Sub-brands", l.s, l.f, o, extra);
-        a.fonts = "mixed";
-        return a;
+        return frameArt(`xiding-mark-${s.colorway}-${s.style}`, `Mark, ${cw.name.toLowerCase()}`, "Marks", s, frame(s), o, []);
     }
     function artCard(o = {}, slug = "card") {
         const c = {
             front: o.front || "teal", back: o.back || "paper", orientation: o.orientation || "landscape",
-            frontLayout: o.frontLayout || "mark", backLayout: o.backLayout || "left",
-            brands: o.brands == null ? "西顶艺术　西顶新知　西顶时光" : o.brands,
-            mark: stateOf({ style: o.style, geometry: o.geometry, size: o.size, ring: o.ring }),
+            backLayout: o.backLayout || "left",
+            mark: stateOf({ style: o.style, size: o.size, ring: o.ring }),
         };
         const person = { ...PEOPLE[0], ...(o.person || {}) };
         const side = o.side || "front";
@@ -526,27 +451,17 @@
         const { w, h } = cardSize(c);
         return { name: `xiding-${slug}`, label: side === "front" ? "Business card, front" : `Business card, back, ${person.nameZh}`, group: "Business cards", fonts: "mixed", x: -BLEED, y: -BLEED, w: w + 2 * BLEED, h: h + 2 * BLEED, px: Math.round((w + 2 * BLEED) * 300 / 25.4), prims: ps };
     }
-    const INKS = { black: "#000000", white: "#FFFFFF", teal: "#628F8A" };
-    function artWordmark(text, kind, ink, slug) {
-        const size = kind === "wordmark" ? 280 : 120, spacing = kind === "wordmark" ? 0.04 : 0.28, weight = kind === "wordmark" ? 700 : 600;
-        const pad = size * 0.5, tw = cjkW(text, size, spacing);
-        return {
-            name: `xiding-${slug}-${ink}`, label: ink === "white" ? `${text}, white on temple teal` : `${text}, ${ink}`, group: "Wordmarks", fonts: "serif",
-            x: 0, y: 0, w: tw + 2 * pad, h: size * 0.9 + 2 * pad, px: Math.round((tw + 2 * pad) * (kind === "wordmark" ? 2 : 3)),
-            prims: (ink === "white" ? [{ t: "rect", x: 0, y: 0, w: tw + 2 * pad, h: size * 0.9 + 2 * pad, fill: "#628F8A" }] : []).concat([{ t: "text", text, x: pad, y: pad + size * 0.84, size, family: "serif", weight, spacing, anchor: "start", fill: INKS[ink] }]),
-        };
-    }
     function brandInks(id, dark) {
         if (id === "arts") {
-            return { fill: "#628F8A", on: "#FFFFFF" };
+            return { fill: TOKENS["brand-teal"], on: TOKENS["brand-white"] };
         }
         if (id === "academy") {
-            return dark ? { fill: "#FFFFFF", on: "#141B1A" } : { fill: "#000000", on: "#FFFFFF" };
+            return dark ? { fill: TOKENS["brand-white"], on: TOKENS["surface@dark"] } : { fill: TOKENS["brand-black"], on: TOKENS["brand-white"] };
         }
-        return dark ? { fill: "#141B1A", on: "#FFFFFF", stroke: "#FFFFFF" } : { fill: "#FFFFFF", on: "#000000", stroke: "#000000" };
+        return dark ? { fill: TOKENS["surface@dark"], on: TOKENS["brand-white"], stroke: TOKENS["brand-white"] } : { fill: TOKENS["brand-white"], on: TOKENS["brand-black"], stroke: TOKENS["brand-black"] };
     }
     function artPillars(theme = "light") {
-        const dark = theme === "dark", ink = dark ? "#FFFFFF" : "#000000";
+        const dark = theme === "dark", ink = dark ? TOKENS["brand-white"] : TOKENS["brand-black"];
         const W = 960, M = 24, G = 24, cw = (W - 2 * M - 2 * G) / 3, top = 24, ph = 200, base = top + ph;
         const prims = [];
         BRAND_DETAILS.forEach((b, i) => {
@@ -574,8 +489,8 @@
         return { name: `xiding-pillar-${id}`, label: `${b.zh}，${b.word}`, group: "Pillars", fonts: "serif", x: 0, y: 0, w: S, h: S, px: 1024, prims };
     }
     const themeInks = (theme) => theme === "dark"
-        ? { ink: "#FFFFFF", muted: "#A9B6B3", accent: "#9CC2BC" }
-        : { ink: "#000000", muted: "#4E5A58", accent: "#3D6560" };
+        ? { ink: TOKENS["brand-white"], muted: TOKENS["muted@dark"], accent: TOKENS["teal-text@dark"] }
+        : { ink: TOKENS["brand-black"], muted: TOKENS["muted"], accent: TOKENS["teal-text"] };
     const SITE = "xidingmiao.com";
     const STEPS = [
         ["人和内容带来", "艺术家和行业专家。"],
@@ -612,7 +527,7 @@
     function artAvatar(colorway = "teal") {
         const s = stateOf({ colorway }), cw = COLORWAYS[colorway], side = BOUNDS.bottom - BOUNDS.top + 2 * PAD;
         const prims = [{ t: "rect", x: CENTER.x - side / 2, y: BOUNDS.top - PAD, w: side, h: side, fill: cw.bg }];
-        circlesFor(marksFor(s.geometry)).forEach((c) => prims.push({ t: "circle", cx: c.cx, cy: c.cy, r: R, fill: cw.fg }));
+        circlesFor(marksFor()).forEach((c) => prims.push({ t: "circle", cx: c.cx, cy: c.cy, r: c.r, fill: cw.fg }));
         return { name: `xiding-avatar-${colorway}`, label: `Avatar, ${cw.name.toLowerCase()}`, group: "Avatars", fonts: "none", x: CENTER.x - side / 2, y: BOUNDS.top - PAD, w: side, h: side, px: 1024, prims };
     }
     const f2 = (n) => (Math.round(n * 1000) / 1000).toString();
@@ -669,7 +584,7 @@
                     ctx.stroke();
                 }
                 else {
-                    ctx.fillStyle = p.fill || "#000000";
+                    ctx.fillStyle = p.fill || TOKENS["brand-black"];
                     ctx.fill();
                 }
                 continue;
@@ -705,23 +620,10 @@
     }
     function kit() {
         const out = [];
-        ["teal", "ink", "night", "tealInk"].forEach((c) => {
-            out.push(artMark({ lockup: "stacked", colorway: c }));
-            out.push(artMark({ lockup: "horizontal", colorway: c }));
-        });
-        ["teal", "ink", "night"].forEach((c) => out.push(artSubBrand({ layout: "wide", latin: "XIDING INSIGHTS", brands: ["西顶新知"], colorway: c }, "academy")));
-        out.push(artSubBrand({ layout: "stacked", latin: "XIDING INSIGHTS", brands: ["西顶新知"], colorway: "teal" }, "academy"));
-        out.push(artSubBrand({ layout: "wide", latin: "XIDING ARTS", brands: ["西顶艺术"], colorway: "ink" }, "arts"));
-        out.push(artSubBrand({ layout: "wide", latin: "XIDING LIFESTYLE", brands: ["西顶时光"], colorway: "ink" }, "shiguang"));
-        out.push(artSubBrand({ layout: "wide", brands: ["西顶艺术", "西顶新知", "西顶时光"], colorway: "ink" }, "all"));
-        ["black", "white", "teal"].forEach((k) => out.push(artWordmark("西顶", "wordmark", k, "wordmark-zh")));
-        const slugs = ["wenhua", "yishu", "xinzhi", "shiguang"];
-        BRANDS.forEach((b, i) => out.push(artWordmark(b.zh, "row", "black", "name-" + slugs[i])));
         out.push(artPillars("light"), artPillars("dark"));
         BRAND_DETAILS.forEach((b) => out.push(artPillarPlate(b.id)));
         out.push(artArchitecture("light"), artArchitecture("dark"), artSteps("light"), artSteps("dark"));
         ["teal", "night", "ink"].forEach((c) => out.push(artAvatar(c)));
-        out.push(artCard({ side: "front" }, "card-front"));
         PEOPLE.forEach((p, i) => out.push(artCard({ side: "back", person: p }, "card-back-" + (i + 1))));
         out.forEach((a) => {
             const texts = a.prims.filter((p) => p.t === "text");
@@ -740,21 +642,20 @@
         const spread = (_c = o.spread) !== null && _c !== void 0 ? _c : 0.5, ang = (((_d = o.angle) !== null && _d !== void 0 ? _d : -20) * Math.PI) / 180;
         const ux = Math.cos(ang), uy = Math.sin(ang);
         const k = o.size / (BOUNDS.bottom - BOUNDS.top);
-        const r = R * k;
-        const cs = circlesFor(marksFor("extracted"));
+        const cs = circlesFor(marksFor());
         const proj = cs.map((c) => (c.cx - CENTER.x) * ux + (c.cy - CENTER.y) * uy);
         const pmin = Math.min(...proj), pmax = Math.max(...proj);
         const dots = cs.map((c, i) => {
             const lead = spread > 0 ? Math.max(0, ((proj[i] - pmin) / (pmax - pmin || 1) - hold) / (1 - hold)) : 0;
             const d = spread * o.size * Math.pow(lead, 1.8) * (0.6 + 0.8 * rand());
-            const side = (rand() - 0.5) * spread * o.size * 0.22 * lead;
+            const side = (rand() - 0.5) * spread * o.size * 0.22 * lead, r = c.r * k;
             return {
                 x: o.x + (c.cx - BOUNDS.left) * k + ux * d - uy * side,
                 y: o.y + (c.cy - BOUNDS.top) * k + uy * d + ux * side,
                 r, fx: lead > 0 ? (rand() - 0.5) * r * 2.4 * Math.min(1, lead * 3) : 0, fy: lead > 0 ? (rand() - 0.5) * r * 2.4 * Math.min(1, lead * 3) : 0, t: 5 + rand() * 5, free: lead > 0,
             };
         });
-        const cx0 = o.x + (CENTER.x - BOUNDS.left) * k, cy0 = o.y + (CENTER.y - BOUNDS.top) * k;
+        const cx0 = o.x + (CENTER.x - BOUNDS.left) * k, cy0 = o.y + (CENTER.y - BOUNDS.top) * k, r = R * k;
         for (let i = 0; i < ((_e = o.strays) !== null && _e !== void 0 ? _e : 0); i++) {
             const d = o.size * (0.55 + spread * (0.4 + rand() * 1.1));
             const side = (rand() - 0.5) * o.size * 0.9;
@@ -768,7 +669,7 @@
         const kept = dots.filter((d) => !d.free || clear(d));
         dots.length = 0;
         dots.push(...kept);
-        const ink = (_f = o.ink) !== null && _f !== void 0 ? _f : "currentColor", fieldInk = (_g = o.fieldInk) !== null && _g !== void 0 ? _g : "#FFFFFF";
+        const ink = (_f = o.ink) !== null && _f !== void 0 ? _f : "currentColor", fieldInk = (_g = o.fieldInk) !== null && _g !== void 0 ? _g : TOKENS["brand-white"];
         const id = "xds" + ((_h = o.seed) !== null && _h !== void 0 ? _h : 7) + "-" + Math.round(o.width) + "-" + Math.round(o.height);
         const circles = (fill) => dots.map((d, i) => `<circle cx="${fmt(d.x)}" cy="${fmt(d.y)}" r="${fmt(d.r)}" fill="${fill}" style="--fx:${fmt(d.fx)}px;--fy:${fmt(d.fy)}px;--t:${fmt(d.t)}s;--d:${i * 18}ms"/>`).join("");
         const f = o.field;
@@ -802,10 +703,12 @@
         version: "1.8.0",
         ROOT, BRANDS, BRAND_DETAILS, TAGLINE, SCENES, STEPS, SITE,
         kit, toSVG, toPNG,
-        art: { mark: artMark, subBrand: artSubBrand, card: artCard, wordmark: artWordmark, pillars: artPillars, pillarPlate: artPillarPlate, architecture: artArchitecture, steps: artSteps, avatar: artAvatar },
+        art: { mark: artMark, card: artCard, pillars: artPillars, pillarPlate: artPillarPlate, architecture: artArchitecture, steps: artSteps, avatar: artAvatar },
         R, CENTER, BOUNDS, PAD, COLORWAYS, STYLE_NAMES, PRESETS, PEOPLE, ADDRESS,
-        points: (g) => marksFor(g),
-        circles: (g) => circlesFor(marksFor(g)).map((c) => ({ id: c.mark.id, cx: c.cx, cy: c.cy })),
-        mark, subBrand, brandRow, card, assemble, scatter, setPeople,
+        radius: () => R,
+        token: (name) => TOKENS[name],
+        points: () => marksFor(),
+        circles: () => circlesFor(marksFor()).map((c) => ({ id: c.mark.id, cx: c.cx, cy: c.cy, r: c.r })),
+        mark, brandRow, card, assemble, scatter, setPeople,
     };
 })(typeof window !== "undefined" ? window : globalThis);

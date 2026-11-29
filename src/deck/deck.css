@@ -40,10 +40,10 @@ html, body { height: 100%; }
 .fig { display: block; font: 500 84u/.8 var(--font-figure); font-variant-numeric: lining-nums; color: var(--teal-text); }
 .fig--corner { position: absolute; left: 48u; bottom: 64u; }
 
-/* 1 · the lockup, alone on teal */
+/* 1 · the mark, alone on teal */
 .lockup { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
-.lockup__art { width: 560u; margin: 0; }
-.lockup--close .lockup__art { width: 300u; }
+.lockup__art { height: 360u; margin: 0; }
+.lockup--close .lockup__art { height: 190u; }
 .lockup__where { margin-top: 20u; text-align: center; font: 500 26u/1.5 var(--font-display); letter-spacing: .1em; }
 .lockup__where span { display: block; }
 .lockup__web { margin-top: 18u; font: 500 24u/1 var(--font-figure); letter-spacing: .14em; }

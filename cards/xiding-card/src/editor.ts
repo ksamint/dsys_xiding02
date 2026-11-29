@@ -148,7 +148,7 @@ function snapBox(box: [number, number, number, number], key: string, targets: { 
 }
 
 // ---- overlay: reference lines, the selection with its handles, the marquee and the smart guides ----
-const OV_SEL = "#2F8FD8", OV_GUIDE = "#E0457B", OV_REF = "#16A3B8";
+const OV_SEL = TOKENS["guide-safe"], OV_GUIDE = TOKENS["guide-trim"], OV_REF = TOKENS["tool-ref"];
 interface Guides { gx: number | null; gy: number | null }
 function overlayOf(svg: SVGSVGElement): SVGGElement {
   let ov = svg.querySelector<SVGGElement>("g[data-overlay]");
@@ -192,20 +192,20 @@ function drawOverlay(svg: SVGSVGElement, guides: Guides = { gx: null, gy: null }
       if (sel.ids.length > 1) o += `<rect x="${f2(all.x)}" y="${f2(all.y)}" width="${f2(all.width)}" height="${f2(all.height)}" fill="none" stroke="${OV_SEL}" stroke-width="${f2(1.5 * u)}" pointer-events="none"/>`;
       for (const [hx, hy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) {
         const x = all.x + hx * all.width - hs / 2, y = all.y + hy * all.height - hs / 2;
-        o += `<rect data-handle="${hx}${hy}" x="${f2(x)}" y="${f2(y)}" width="${f2(hs)}" height="${f2(hs)}" rx="${f2(2 * u)}" fill="#FFFFFF" stroke="${OV_SEL}" stroke-width="${f2(1.5 * u)}" style="cursor:${hx === hy ? "nwse" : "nesw"}-resize"/>`;
+        o += `<rect data-handle="${hx}${hy}" x="${f2(x)}" y="${f2(y)}" width="${f2(hs)}" height="${f2(hs)}" rx="${f2(2 * u)}" fill="${TOKENS["brand-white"]}" stroke="${OV_SEL}" stroke-width="${f2(1.5 * u)}" style="cursor:${hx === hy ? "nwse" : "nesw"}-resize"/>`;
       }
       // the rotation handle, on a stem above the top edge
       const cx = all.x + all.width / 2, top = all.y, stem = 18 * u;
       o += `<line x1="${f2(cx)}" y1="${f2(top)}" x2="${f2(cx)}" y2="${f2(top - stem)}" stroke="${OV_SEL}" stroke-width="${f2(1.2 * u)}" pointer-events="none"/>` +
-        `<circle data-handle="rot" cx="${f2(cx)}" cy="${f2(top - stem)}" r="${f2(6 * u)}" fill="#FFFFFF" stroke="${OV_SEL}" stroke-width="${f2(1.5 * u)}" style="cursor:grab"/>` +
+        `<circle data-handle="rot" cx="${f2(cx)}" cy="${f2(top - stem)}" r="${f2(6 * u)}" fill="${TOKENS["brand-white"]}" stroke="${OV_SEL}" stroke-width="${f2(1.5 * u)}" style="cursor:grab"/>` +
         `<path d="M${f2(cx - 2.6 * u)} ${f2(top - stem - 1.2 * u)}a${f2(2.8 * u)} ${f2(2.8 * u)} 0 1 1 ${f2(1 * u)} ${f2(3.2 * u)}" fill="none" stroke="${OV_SEL}" stroke-width="${f2(1.1 * u)}" pointer-events="none"/>`;
     }
   }
   if (marquee) o += `<rect x="${f2(marquee.x)}" y="${f2(marquee.y)}" width="${f2(marquee.width)}" height="${f2(marquee.height)}" fill="${OV_SEL}" fill-opacity=".08" stroke="${OV_SEL}" stroke-width="${f2(u)}" stroke-dasharray="${dash}" pointer-events="none"/>`;
   if (label) {
     const w = (label.t.length * 6.4 + 10) * u, h = 15 * u;
-    o += `<g pointer-events="none"><rect x="${f2(label.x)}" y="${f2(label.y - h)}" width="${f2(w)}" height="${f2(h)}" rx="${f2(3 * u)}" fill="#1D2B2A" fill-opacity=".85"/>` +
-      `<text x="${f2(label.x + 5 * u)}" y="${f2(label.y - 4.2 * u)}" font-family="${esc(SANS)}" font-size="${f2(10.5 * u)}" fill="#FFFFFF">${esc(label.t)}</text></g>`;
+    o += `<g pointer-events="none"><rect x="${f2(label.x)}" y="${f2(label.y - h)}" width="${f2(w)}" height="${f2(h)}" rx="${f2(3 * u)}" fill="${TOKENS["tool-label"]}" fill-opacity=".85"/>` +
+      `<text x="${f2(label.x + 5 * u)}" y="${f2(label.y - 4.2 * u)}" font-family="${esc(SANS)}" font-size="${f2(10.5 * u)}" fill="${TOKENS["brand-white"]}">${esc(label.t)}</text></g>`;
   }
   ov.innerHTML = o;
 }
@@ -499,9 +499,9 @@ function startTextEdit(svg: SVGSVGElement, key: string, id: string, index: numbe
   Object.assign(inp.style, {
     left: `${r.left - hr.left - 4}px`, top: `${r.top - hr.top - 4}px`, minWidth: `${Math.max(80, r.width + 24)}px`,
     font: `${t.getAttribute("font-weight") ?? "400"} ${size}px ${t.getAttribute("font-family") ?? SANS}`,
-    color: t.getAttribute("fill") ?? "#F3F1E8",
+    color: t.getAttribute("fill") ?? TOKENS["vi-ivory"],
     // the overlay takes a ground the type reads on: the side's own, or on the portrait dark behind light type
-    background: key === PORTRAIT_KEY ? (isLight(t.getAttribute("fill")) ? (S.ptTheme === 1 ? "#000000" : "#404041") : "#FFFFFF") : key === BACK_KEY ? GB().bg : GF().bg,
+    background: key === PORTRAIT_KEY ? (isLight(t.getAttribute("fill")) ? (S.ptTheme === 1 ? TOKENS["brand-black"] : TOKENS["vi-charcoal"]) : TOKENS["brand-white"]) : key === BACK_KEY ? GB().bg : GF().bg,
   });
   host.appendChild(inp);
   textEditor = inp;

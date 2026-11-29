@@ -81,7 +81,7 @@ function render(): void {
   if (GB().bg !== GF().bg) inks.push([GB().bg, `${GB().token} · back ground`]);
   if (state.logo === "seal2") inks.push([FIELDS[state.field].bg, `${FIELDS[state.field].en} · H field`]);
   for (const c of new Set([GF().ink, GB().ink])) inks.push([c, `${c} · logo, name, contacts`]);
-  if (state.inks === 3 && [GF().sub, GB().sub].includes("#C3A585")) inks.push(["#C3A585", `vi-sand · ${BRANDS.join(", ")}, 西顶文化`]);
+  if (state.inks === 3 && [GF().sub, GB().sub].includes(TOKENS["vi-sand"])) inks.push([TOKENS["vi-sand"], `vi-sand · ${BRANDS.join(", ")}, 西顶文化`]);
   $("inks").innerHTML = inks.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("");
   for (const k of SLIDER_KEYS) {
     const o = document.getElementById(`o-${k}`);

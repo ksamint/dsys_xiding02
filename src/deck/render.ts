@@ -3,7 +3,7 @@ import { type Locale, esc, t, tr } from "../shared/l10n";
 import { exportGroup } from "../shared/export-ui";
 import { copyButton } from "../shared/plain";
 import { langSwitch } from "../shared/lang-switch";
-import { lockupSvg } from "../shared/mark";
+import { markSvg } from "../shared/mark";
 import { photo } from "../shared/photo";
 import { systemHtml } from "../shared/system";
 import { qrSvg } from "../shared/qr";
@@ -45,9 +45,8 @@ function corners(n: number, section: string): string {
 }
 
 function cover(locale: Locale): string {
-  // The master lockup, as the design system draws it: the mark, 西顶, XIDING and the brand row, each on a row of dots.
-  // The logo is artwork: it keeps its own characters in every language.
-  return `<div class="lockup"><h1 class="lockup__art">${lockupSvg({ title: tr(brand.name, locale), assemble: true })}</h1></div>`;
+  // The mark alone on teal (logo standard L1): it has no lockup. Its accessible name is the brand's name.
+  return `<div class="lockup"><h1 class="lockup__art">${markSvg({ title: tr(brand.name, locale), assemble: true, tight: true })}</h1></div>`;
 }
 
 function statement(locale: Locale, n: number): string {
@@ -107,7 +106,7 @@ function closeSlide(locale: Locale, eventsUrl: string): string {
   const qr = eventsUrl
     ? `<a class="qr" href="${esc(eventsUrl)}" target="_blank" rel="noopener">${qrSvg(eventsUrl, tr(closing.events, locale))}<span class="qr__label">${tr(closing.events, locale)}</span></a>`
     : "";
-  return `<div class="lockup lockup--close"><div class="lockup__art">${lockupSvg({ title: tr(brand.name, locale) })}</div><p class="lockup__where">${lines(closing.headline[key(locale)])}</p><p class="lockup__web">${brand.web}</p></div>${qr}`;
+  return `<div class="lockup lockup--close"><div class="lockup__art">${markSvg({ title: tr(brand.name, locale), tight: true })}</div><p class="lockup__where">${lines(closing.headline[key(locale)])}</p><p class="lockup__web">${brand.web}</p></div>${qr}`;
 }
 
 /** Every slide, in order. */

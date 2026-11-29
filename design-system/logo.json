@@ -1,0 +1,598 @@
+{
+ "$comment": "The one source of the 西顶 mark. Edit it in 西顶点阵 (src/dots), save there with 保存为最新, then apply with `npm run logo:apply`; every logo file, the bundle, the pages, the QR card and the business card are written from this file. Units are source units: the master ink box is 1356 tall, centred on x = 600.",
+ "version": 3,
+ "adopted": "2026-11-29",
+ "by": "owner",
+ "axis": 600,
+ "clear": 140,
+ "ring": 6,
+ "point": 4,
+ "marks": [
+  {
+   "id": "A1",
+   "x": 341.38,
+   "y": 62.48,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "A2",
+   "x": 507.33,
+   "y": 62.48,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "A3",
+   "x": 692.67,
+   "y": 62.48,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "A4",
+   "x": 858.62,
+   "y": 62.48,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "B1",
+   "x": 341.38,
+   "y": 315.72,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "B2",
+   "x": 507.33,
+   "y": 315.72,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "B3",
+   "x": 692.67,
+   "y": 315.72,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "B4",
+   "x": 858.62,
+   "y": 315.72,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "C1",
+   "x": 207.45,
+   "y": 458.04,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "C2",
+   "x": 507.33,
+   "y": 458.04,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "C3",
+   "x": 692.67,
+   "y": 458.04,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "C4",
+   "x": 992.55,
+   "y": 458.04,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "D1",
+   "x": 207.45,
+   "y": 625.08,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "D2",
+   "x": 507.33,
+   "y": 625.08,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "D3",
+   "x": 692.67,
+   "y": 625.08,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "D4",
+   "x": 992.55,
+   "y": 625.08,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "E1",
+   "x": 207.45,
+   "y": 802.92,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "E2",
+   "x": 507.33,
+   "y": 802.92,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "E3",
+   "x": 692.67,
+   "y": 802.92,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "E4",
+   "x": 992.55,
+   "y": 802.92,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "F1",
+   "x": 207.45,
+   "y": 969.96,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "F2",
+   "x": 507.33,
+   "y": 969.96,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "F3",
+   "x": 692.67,
+   "y": 969.96,
+   "r": 26.48,
+   "half": 20.49,
+   "alive": true
+  },
+  {
+   "id": "F4",
+   "x": 992.55,
+   "y": 969.96,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "G1",
+   "x": 341.38,
+   "y": 1112.28,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "G2",
+   "x": 507.33,
+   "y": 1112.28,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "G3",
+   "x": 692.67,
+   "y": 1112.28,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "G4",
+   "x": 858.62,
+   "y": 1112.28,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "H1",
+   "x": 341.38,
+   "y": 1365.52,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "H2",
+   "x": 507.33,
+   "y": 1365.52,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "H3",
+   "x": 692.67,
+   "y": 1365.52,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  },
+  {
+   "id": "H4",
+   "x": 858.62,
+   "y": 1365.52,
+   "r": 26.48,
+   "half": 0,
+   "alive": true
+  }
+ ],
+ "combinations": [
+  {
+   "elems": [
+    {
+     "font": "serif",
+     "h": 1805.4670572661332,
+     "id": "7vtbbkl",
+     "ink": "vi",
+     "kind": "mark",
+     "style": "dot",
+     "text": "",
+     "tracking": 0.04,
+     "weight": 700,
+     "x": 1741.576061,
+     "y": 585.4310039811296
+    },
+    {
+     "font": "serif",
+     "h": 385.30850558368695,
+     "id": "ybyd6kw",
+     "ink": "vi",
+     "kind": "full",
+     "text": "",
+     "tracking": 0.04,
+     "weight": 700,
+     "x": 1237.371194368503,
+     "y": 2873.343759858289
+    }
+   ],
+   "ground": "white",
+   "h": 3842,
+   "id": "temple-stacked",
+   "name": "西頂廣仁宮 · 竖式",
+   "std": "temple-stacked",
+   "w": 4599
+  },
+  {
+   "id": "mark",
+   "name": "主标识 · 仅点阵",
+   "std": "mark",
+   "w": 1118.06,
+   "h": 1636,
+   "ground": "teal",
+   "elems": [
+    {
+     "id": "mk1",
+     "kind": "mark",
+     "x": 140,
+     "y": 140,
+     "h": 1356,
+     "ink": "white",
+     "text": "",
+     "font": "serif",
+     "weight": 700,
+     "tracking": 0.04,
+     "style": "dot"
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "mark": "adopt",
+  "temple-stacked": "adopt"
+ },
+ "retired": [
+  {
+   "version": 2,
+   "adopted": "2026-11-29",
+   "retired": "2026-11-29",
+   "note": "旧版，停用，仅作参照 · Old version: do not use; kept as a reference only",
+   "marks": [
+    {
+     "id": "A1",
+     "x": 339.39,
+     "y": 62.48,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "A2",
+     "x": 504.49,
+     "y": 62.48,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "A3",
+     "x": 695.51,
+     "y": 62.48,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "A4",
+     "x": 860.61,
+     "y": 62.48,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "B1",
+     "x": 339.39,
+     "y": 319.2,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "B2",
+     "x": 504.49,
+     "y": 319.2,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "B3",
+     "x": 695.51,
+     "y": 319.2,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "B4",
+     "x": 860.61,
+     "y": 319.2,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "C1",
+     "x": 204.44,
+     "y": 429.03,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "C2",
+     "x": 493.65,
+     "y": 429.03,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "C3",
+     "x": 706.35,
+     "y": 429.03,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "C4",
+     "x": 995.56,
+     "y": 429.03,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "D1",
+     "x": 204.44,
+     "y": 595.31,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "D2",
+     "x": 493.65,
+     "y": 595.31,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "D3",
+     "x": 706.35,
+     "y": 595.31,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "D4",
+     "x": 995.56,
+     "y": 595.31,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "E1",
+     "x": 204.44,
+     "y": 773.15,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "E2",
+     "x": 493.65,
+     "y": 773.15,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "E3",
+     "x": 706.35,
+     "y": 773.15,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "E4",
+     "x": 995.56,
+     "y": 773.15,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "F1",
+     "x": 204.44,
+     "y": 940.95,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "F2",
+     "x": 493.65,
+     "y": 940.95,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "F3",
+     "x": 706.35,
+     "y": 940.95,
+     "r": 26.48,
+     "half": 20.49,
+     "alive": true
+    },
+    {
+     "id": "F4",
+     "x": 995.56,
+     "y": 940.95,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "G1",
+     "x": 339.39,
+     "y": 1115.76,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "G2",
+     "x": 504.49,
+     "y": 1115.76,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "G3",
+     "x": 695.51,
+     "y": 1115.76,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "G4",
+     "x": 860.61,
+     "y": 1115.76,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "H1",
+     "x": 339.39,
+     "y": 1365.52,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "H2",
+     "x": 504.49,
+     "y": 1365.52,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "H3",
+     "x": 695.51,
+     "y": 1365.52,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    },
+    {
+     "id": "H4",
+     "x": 860.61,
+     "y": 1365.52,
+     "r": 26.48,
+     "half": 0,
+     "alive": true
+    }
+   ]
+  }
+ ]
+}

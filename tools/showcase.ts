@@ -30,6 +30,7 @@ interface XidingAPI {
   version: string; ROOT: { zh: string; en: string }; BRANDS: Brand[];
   BRAND_DETAILS: { id: string; zh: string; en: string; latin: string; word: string; field: string; services: string[]; lines: string[] }[]; TAGLINE: string;
   SCENES: Scene[]; STEPS: string[][]; SITE: string; ADDRESS: string;
+  token(name: string): string;
   art: { architecture(theme: string): Art; steps(theme: string): Art };
   toSVG(a: Art): string;
   scatter(o: Record<string, unknown>): string;
@@ -114,7 +115,7 @@ function resolver(t: Tokens) {
 function hero(X: XidingAPI, idx: Index, t: Tokens, stats: string): string {
   const art = X.scatter({
     width: 1200, height: 300, x: 120, y: 24, size: 252, spread: 0, angle: 8, strays: 0, seed: 21,
-    field: { x: 0, y: 0, w: 420, h: 300 }, fieldInk: "#FFFFFF", breathe: false, title: "西顶",
+    field: { x: 0, y: 0, w: 420, h: 300 }, fieldInk: X.token("brand-white"), breathe: false, title: "西顶",
   });
   return `<header class="sc-hero" id="top">
 <div class="sc-hero__art">${art}</div>
@@ -279,7 +280,7 @@ ${groupBlocks}
 }
 
 function bookSection(): string {
-  const parts: [string, string][] = [["README.md", "总览"], ["intro.md", ""], ["voice.md", ""], ["decisions.md", ""], ["references.md", ""]];
+  const parts: [string, string][] = [["README.md", "总览"], ["intro.md", ""], ["logo.md", ""], ["voice.md", ""], ["decisions.md", ""], ["references.md", ""]];
   const docs = parts.filter(([f]) => existsSync(join(DS, f))).map(([f, title], i) => {
     const src = read(f);
     const md = markdown(title ? `# ${title}\n\n${src}` : src, `b${i}-`);
@@ -429,7 +430,7 @@ code { font: 400 12.5px/1.5 var(--font-mono); background: var(--surface); border
 .sc-pages button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); }
 .sc-pagenote { margin: 0; color: var(--muted); font-size: 13.5px; }
 .sc-pageframe { position: relative; width: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); min-height: 120px; }
-.sc-pageframe iframe { display: block; margin: 0 auto; border: 0; transform-origin: 0 0; background: #FFFFFF; }
+.sc-pageframe iframe { display: block; margin: 0 auto; border: 0; transform-origin: 0 0; background: var(--brand-white); }
 
 /* components */
 .sc-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; font-size: 13.5px; }
@@ -450,8 +451,8 @@ details summary { cursor: pointer; padding: 10px 0; font: 600 14px/1.4 var(--fon
 /* assets */
 .sc-assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px; }
 .sc-asset { margin: 0; display: grid; gap: 6px; min-width: 0; }
-.sc-asset__img { display: grid; place-items: center; aspect-ratio: 1; max-width: 100%; padding: 14px; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-md); }
-.sc-asset--dark .sc-asset__img { background: #000000; }
+.sc-asset__img { display: grid; place-items: center; aspect-ratio: 1; max-width: 100%; padding: 14px; background: var(--brand-white); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.sc-asset--dark .sc-asset__img { background: var(--brand-black); }
 .sc-asset img { max-height: 100%; object-fit: contain; }
 .sc-asset figcaption { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
 .sc-asset figcaption code { background: none; border: 0; padding: 0; color: var(--ink); }
@@ -648,7 +649,7 @@ const SOURCES: [string, string, string[]][] = [
   ["tokens", "令牌 · 颜色、字体、尺寸", ["design-system/tokens.json"]],
   ["components", "组件", ["design-system/components/", "design-system/components/bundle.css"]],
   ["assets", "资产", ["design-system/assets/", "design-system/design-system.json"]],
-  ["book", "品牌手册", ["design-system/README.md", "design-system/intro.md", "design-system/voice.md", "design-system/decisions.md", "design-system/references.md"]],
+  ["book", "品牌手册", ["design-system/README.md", "design-system/intro.md", "design-system/logo.md", "design-system/voice.md", "design-system/decisions.md", "design-system/references.md"]],
   ["vi", "源 VI · 西頂廣仁宮", ["brand/xiding-guangren-vi/"]],
 ];
 function sourceSection(t: Tokens, hash: string, src?: Source): string {
@@ -720,7 +721,7 @@ export function buildShowcase(peopleFile?: string, src?: Source): Built {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">`;
   const style = `<style>\n${toCSS(t, true)}\n${bundleCSS}\n${PAGE_CSS}</style>`;
   const body = `<div class="sc-bar"><div class="sc-wrap">
-<a class="sc-bar__brand" href="#top">${markSVG}西顶</a>
+<a class="sc-bar__brand" href="#top" aria-label="西顶">${markSVG}</a>
 <nav class="sc-nav" aria-label="章节"><a href="#pages">页面</a><a href="#ip">IP 体系</a><a href="#tokens">令牌</a><a href="#components">组件</a><a href="#assets">资产</a><a href="#book">品牌手册</a><a href="#source">来源</a></nav>
 <input class="sc-search" id="sc-q" type="search" placeholder="搜索 id、名称、标签（按 /）" aria-label="搜索资产、组件和令牌" autocomplete="off">
 <div class="sc-theme" role="group" aria-label="主题"><button type="button" value="system" id="sc-theme-system">系统</button><button type="button" value="light" id="sc-theme-light">浅</button><button type="button" value="dark" id="sc-theme-dark">深</button></div>

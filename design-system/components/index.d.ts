@@ -3,18 +3,13 @@
 export type BrandId = 'arts' | 'academy' | 'lifestyle';
 export type Colorway = 'teal' | 'ink' | 'night' | 'tealInk';
 export type MarkStyle = 'dot' | 'ring' | 'point';
-export type Geometry = 'extracted' | 'trued';
 
-/** Xiding.mark(props) → SVG. The mark alone, or in the studio's stacked or wide lockup. */
+/** Xiding.mark(props) → SVG. The mark alone. There is no lockup (removed by the owner on 2026-11-28). */
 export interface MarkProps {
   /** teal: white on temple teal. ink: black on white. night: white on black. tealInk: teal on white. Default teal. */
   colorway?: Colorway;
   /** dot (filled, r 26), ring (the "Circle" style, line weight `ring`), point (r 4). Default dot. */
   style?: MarkStyle;
-  /** mark, stacked (mark over 西顶 over XIDING) or horizontal (mark beside 西顶 and XIDING). Default mark. */
-  lockup?: 'mark' | 'stacked' | 'horizontal';
-  /** extracted: the points as measured from the logo. trued: mirrored about x = 600 and rounded. Default extracted. */
-  geometry?: Geometry;
   /** Dot scale, 0.3 to 1.4. Default 1. */
   size?: number;
   /** Circle line weight, 1 to 16. Default 6. */
@@ -29,16 +24,6 @@ export interface MarkProps {
   sized?: boolean;
   /** Accessible name. Default "Xiding mark". */
   title?: string;
-}
-
-/** Xiding.subBrand(props) → SVG. The master lockup with a sub-brand named on the brand row. */
-export interface SubBrandProps extends MarkProps {
-  /** wide: 西顶 spans dot rows B–E, the Latin line sits on row G, the brand row on row H. stacked: brand row under the Latin line. Default wide. */
-  layout?: 'stacked' | 'wide';
-  /** The Latin line. Default "XIDING"; "XIDING INSIGHTS" is fitted to the width of 西顶. */
-  latin?: string;
-  /** Sub-brand names in Chinese, joined by the pair dot: ['西顶新知'] or ['西顶艺术', '西顶新知', '西顶时光']. */
-  brands?: string[];
 }
 
 /** Xiding.scatter(props): sizes in px of the drawing. */
@@ -96,17 +81,13 @@ export interface BusinessCardProps {
   back?: 'paper' | 'ink' | 'teal';
   /** Default landscape. */
   orientation?: 'landscape' | 'portrait';
-  /** mark: mark over the brand row. lockup: mark with 西顶, XIDING and the brand row. Default mark. */
-  frontLayout?: 'mark' | 'lockup';
   /** Default left. */
   backLayout?: 'left' | 'center';
-  /** Sub-brands under the logo, separated by spaces. Default "西顶艺术　西顶新知　西顶时光"; empty hides the row. */
-  brands?: string;
   /** Show the trim and 4 mm safe-area guides. */
   guides?: boolean;
   /** Include the 2 mm bleed and millimetre dimensions (for print files). */
   bleed?: boolean;
-  style?: MarkStyle; geometry?: Geometry; size?: number; ring?: number;
+  style?: MarkStyle; size?: number; ring?: number;
 }
 
 declare global {
@@ -114,7 +95,6 @@ declare global {
     Xiding: {
       version: string;
       mark(props?: MarkProps): string;
-      subBrand(props?: SubBrandProps): string;
       brandRow(parts: string[], props?: BrandRowProps): string;
       /** Lets every mark under scope assemble once, dot by dot (CSS class xd-assemble). Respects reduced motion. */
       assemble(scope: ParentNode, stagger?: number): void;
@@ -122,9 +102,13 @@ declare global {
       scatter(props: ScatterProps): string;
       card(props?: BusinessCardProps): string;
       /** The 32 marks: id (A1…H4), x, y, and half (the pair offset, 0 for a single). */
-      points(geometry?: Geometry): { id: string; row: number; col: number; x: number; y: number; half: number }[];
+      /** The radius most of the mark's circles share (design-system/logo.json). */
+      radius(): number;
+      /** A token's value from design-system/tokens.json (a colour's dark value: "<name>@dark"). */
+      token(name: string): string;
+      points(): { id: string; row: number; col: number; x: number; y: number; r: number; half: number }[];
       /** The 40 circles. */
-      circles(geometry?: Geometry): { id: string; cx: number; cy: number }[];
+      circles(): { id: string; cx: number; cy: number; r: number }[];
       /** Dot radius in source units: the Dot style, and the outer radius of the Circle style (tokens: mark-dot). */
       R: number;
       /** The centre of the field the mark is drawn in. */
@@ -162,9 +146,7 @@ declare global {
       /** Builders for single assets. Each returns an Art. */
       art: {
         mark(props?: MarkProps): Art;
-        subBrand(props?: SubBrandProps, slug?: string): Art;
         card(props?: BusinessCardProps, slug?: string): Art;
-        wordmark(text: string, kind: 'wordmark' | 'row', ink: 'black' | 'white' | 'teal', slug: string): Art;
         /** The three brands as three pillars on one base. */
         pillars(theme?: 'light' | 'dark'): Art;
         /** One brand's square plate on its ink. */

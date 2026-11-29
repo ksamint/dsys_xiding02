@@ -62,11 +62,11 @@ function sideSvgText(side: "front" | "back"): string {
   svg.querySelector("g[data-overlay]")?.remove();
   svg.querySelectorAll("[style]").forEach((e) => { if ((e as HTMLElement).style.display !== "none") e.removeAttribute("style"); });
   svg.querySelectorAll("[style]").forEach((e) => e.remove()); // hidden elements stay out of print
-  const defs = (["vi-dots", "vi-zh"] as const).map((id) => { const d = document.getElementById(id)?.getAttribute("d") ?? ""; return `<path id="${id}" d="${d}"/>`; }).join("");
+  const defs = (["vi-zh"] as const).map((id) => { const d = document.getElementById(id)?.getAttribute("d") ?? ""; return `<path id="${id}" d="${d}"/>`; }).join("");
   let marks = "";
   for (const [cx, cy] of [[0, 0], [W, 0], [0, H], [W, H]] as const) {
     const sx = cx === 0 ? -1 : 1, sy = cy === 0 ? -1 : 1;
-    marks += `<line x1="${cx + sx * 3}" y1="${cy}" x2="${cx + sx * 7}" y2="${cy}" stroke="#000" stroke-width=".15"/><line x1="${cx}" y1="${cy + sy * 3}" x2="${cx}" y2="${cy + sy * 7}" stroke="#000" stroke-width=".15"/>`;
+    marks += `<line x1="${cx + sx * 3}" y1="${cy}" x2="${cx + sx * 7}" y2="${cy}" stroke="${TOKENS["brand-black"]}" stroke-width=".15"/><line x1="${cx}" y1="${cy + sy * 3}" x2="${cx}" y2="${cy + sy * 7}" stroke="${TOKENS["brand-black"]}" stroke-width=".15"/>`;
   }
   const body = new XMLSerializer().serializeToString(svg)
     .replace(/<svg([^>]*)>/, `<svg$1><style>@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap");</style><defs>${defs}</defs>`)
@@ -114,7 +114,7 @@ function drawSide(svg: SVGSVGElement, pad: number, w = W, h = H, images?: Map<El
     if (!T) return;
     ctx.setTransform(...T);
     ctx.globalAlpha = Number(inherited(el, "fill-opacity") ?? inherited(el, "opacity") ?? "1");
-    const fill = inherited(el, "fill") ?? "#000", stroke = inherited(el, "stroke"), sw = Number(inherited(el, "stroke-width") ?? "1");
+    const fill = inherited(el, "fill") ?? TOKENS["brand-black"], stroke = inherited(el, "stroke"), sw = Number(inherited(el, "stroke-width") ?? "1");
     const paint = (path: Path2D | null): void => {
       if (fill !== "none") { ctx.fillStyle = fill; if (path) ctx.fill(path); }
       if (stroke && stroke !== "none") { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.lineCap = (inherited(el, "stroke-linecap") as CanvasLineCap) ?? "butt"; if (path) ctx.stroke(path); }

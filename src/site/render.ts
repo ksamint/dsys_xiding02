@@ -2,7 +2,7 @@ import { brand, brands, closing, common, ecosystem, foundation, pillars, thesis,
 import { EVENTS, KINDS, PLACE, dateParts, eventTitle, upcoming, weekdayName } from "../shared/events";
 import { type Locale, esc, t, tr } from "../shared/l10n";
 import { langSwitch } from "../shared/lang-switch";
-import { lockupSvg, markSvg } from "../shared/mark";
+import { markSvg } from "../shared/mark";
 import { photo } from "../shared/photo";
 import { systemHtml } from "../shared/system";
 import { qrSvg } from "../shared/qr";
@@ -48,9 +48,8 @@ function eyebrow(figure: string, label: string, id: string): string {
 
 function header(locale: Locale): string {
   const links = (Object.keys(ui.nav) as (keyof typeof ui.nav)[]).map((k) => `<a href="#${k}">${tr(ui.nav[k], locale)}</a>`).join("");
-  const zh = locale === "zh-Hant" ? brand.name.hant : brand.name.hans;
   return `<header class="top"><div class="wrap top__in">
-<a class="top__brand" href="#top" aria-label="${tr(brand.name, locale)}">${markSvg({ tight: true })}<b>${zh}</b></a>
+<a class="top__brand" href="#top" aria-label="${tr(brand.name, locale)}">${markSvg({ tight: true })}</a>
 <nav class="top__nav" aria-label="${tr(ui.menu, locale)}">${links}</nav>
 ${langSwitch(locale)}
 </div></header>`;
@@ -58,7 +57,7 @@ ${langSwitch(locale)}
 
 function hero(locale: Locale): string {
   return `<section class="hero" id="top">
-<div class="hero__field"><h1 class="hero__lockup">${lockupSvg({ title: tr(brand.name, locale), assemble: true })}</h1><p class="hero__line">${tr(thesis.line, locale)}</p></div>
+<div class="hero__field"><h1 class="hero__mark">${markSvg({ title: tr(brand.name, locale), assemble: true, tight: true })}</h1><p class="hero__line">${tr(thesis.line, locale)}</p></div>
 </section>`;
 }
 

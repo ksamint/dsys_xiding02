@@ -20,10 +20,10 @@
 </div>
 <script>
   var X = window.Xiding;
-  var base = { width: 288, height: 220, x: 40, y: 20, size: 180, field: { x: 0, y: 0, w: 168, h: 220 }, fieldInk: '#FFFFFF', breathe: false };
+  var base = { width: 288, height: 220, x: 40, y: 20, size: 180, field: { x: 0, y: 0, w: 168, h: 220 }, fieldInk: Xiding.token('brand-white'), breathe: false };
   function put(id, o) { document.getElementById(id).innerHTML = X.scatter(Object.assign({}, base, o)); }
   put('a', { spread: 0, title: '西顶' });
-  put('c', { spread: 0, fieldFill: '#000000', fieldInk: '#628F8A', title: '西顶' });
+  put('c', { spread: 0, fieldFill: Xiding.token('brand-black'), fieldInk: Xiding.token('brand-teal'), title: '西顶' });
 </script>
 </body>
 </html>
